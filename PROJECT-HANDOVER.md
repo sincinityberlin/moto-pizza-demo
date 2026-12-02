@@ -1,8 +1,8 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 07.10.2026 · **Live auf motopizza.de:** `d10608a` · Working Tree sauber
+**Stand:** 03.12.2026 · **Live auf motopizza.de:** `<wird nach dem Push eingetragen>` · Working Tree sauber
 
-> **Zuerst Abschnitt 17 lesen**, dann 16 und 15. Abschnitt 16 beschreibt den aktuellen, live
+> **Zuerst Abschnitt 18 lesen**, dann 17, 16 und 15. Abschnitt 16 beschreibt den aktuellen, live
 > geprüften Stand der MOTO MENÜS; Abschnitt 15 bleibt für Aufbau, Carousel und die
 > beiden Fallen gültig, ist aber bei den Bildern überholt.
 > Danach Abschnitt 14 — er gilt weiterhin für Netlify, die Karussells und die
@@ -26,11 +26,11 @@ plus zwei serverseitige Netlify Functions, die Bewerbungen in Airtable schreiben
 
 | | |
 |---|---|
-| Projektordner | `/Users/efeelbagli/Desktop/moto/moto-pizza-demo/` |
+| Projektordner | `/Users/efeelbagli/Desktop/MOTO/moto-pizza-demo/` (seit 03.12.2026, `MOTO` gross) |
 | GitHub | `https://github.com/sincinityberlin/moto-pizza-demo` (Branch `main`) |
 | GitHub Pages (Altbestand) | `https://sincinityberlin.github.io/moto-pizza-demo/` — **statisch, ohne Functions** |
 | Netlify (produktiv) | vom Nutzer verbunden; **nur dort funktionieren die Formulare** |
-| Originalmaterial | `/Users/efeelbagli/Desktop/moto/Moto pizza/` (Speisekarten-Fotos, Logos, Produktbilder, Aktionsmotive) |
+| Originalmaterial | `/Users/efeelbagli/Desktop/MOTO/Moto pizza/` (Speisekarten-Fotos, Logos, Produktbilder, Aktionsmotive)<br>`/Users/efeelbagli/Desktop/MOTO/MOTO-Originalbilder/` (hochaufloeste Quellen, **nie ins Repo**) |
 
 > **Wichtig:** Auf GitHub Pages existiert `/api/*` nicht. Formulartests **immer** über die Netlify-Adresse.
 
@@ -811,3 +811,70 @@ Die fünf alten Sortendateien `snack-misu-oreo.png`, `-lotus.png`, `-pistazie.pn
 `-saltedcaramel.png` und `-dubai.png` werden nirgends mehr referenziert, liegen aber
 noch im Repo und sind live abrufbar (rund 2,9 MB). Löschen ist beim Nutzer angefragt
 und noch nicht entschieden.
+
+---
+
+## 18. AKTUELLER STAND — live geprüft am 03.12.2026
+
+### 18.1 Projektordner neu, zweite Kopie vorhanden
+
+Der Ordner wurde aus GitHub wiederhergestellt und liegt jetzt unter
+`/Users/efeelbagli/Desktop/MOTO/moto-pizza-demo` — **`MOTO` wird grossgeschrieben.**
+
+Es existiert eine **zweite Arbeitskopie** unter `/Users/efeelbagli/Desktop/moto-pizza-demo`
+(ohne `MOTO`-Elternordner) auf demselben Commit. Vor dem Arbeiten pruefen, in welcher
+man sich befindet; gearbeitet wird in der ersten.
+
+### 18.2 Die 20 New-York-Bilder neu aus 2048-px-Quellen
+
+Alle zehn ganzen New-York-Pizzen und alle zehn Stuecke wurden ersetzt. Quelle war ein
+Satz von 20 Dateien à 2048 × 2048 px mit **fertigem Alphakanal**.
+
+**„- S" im Dateinamen heisst Slice, nicht Size.** Der Satz enthaelt je Sorte beide
+Formen, gemessen am Fuellgrad der Bounding-Box: `X.png` liegt bei 78 % (Ellipse, ganze
+Pizza), `X - S.png` bei 47 bis 53 % (Dreieck, Stueck). Zuordnung deshalb:
+
+| Quelle | Ziel |
+|---|---|
+| `<Name>.png` | `pizza-ny-<id>.png` |
+| `<Name> - S.png` | `slice-ny-<id>.png` |
+
+Namen im Quellsatz: Moto, Pepperoni King, Beef Lover, Honey Inferno, Big Hog,
+Lemon Shrimp, Creme de Poulet, Root, Plant, Frico.
+
+**Nicht neu freistellen** — die Alphakanäle der Quellen sind unveraendert uebernommen.
+Skaliert wird genau **einmal** mit LANCZOS direkt aus dem 2048er-Original.
+
+### 18.3 Groesse — zwei Formen, zwei Maassstaebe
+
+- **Ganze Pizzen** sind Kreise in leichter Aufsicht. Der echte Groessenvergleich ist der
+  DURCHMESSER, also die sichtbare Breite; die Hoehe ist nur die perspektivisch
+  verkuerzte Achse. Alle zehn: **1440 px sichtbare Breite**, Leinwand **1440 × 1060**,
+  mittig. Die Leinwand ist waagerecht randlos, damit die Pizza so gross rendert wie der
+  bisherige enge Beschnitt — `.selector__frame img` ist breitenbegrenzt
+  (`max-width: 98%`), ein Seitenrand in der Datei verkleinerte die Pizza sonst.
+- **Stuecke** sind Dreiecke in unterschiedlicher Drehung; die Bounding-Box sagt dort
+  wenig. Normalisiert ueber die **Flaeche**, Zielwert 442816 wie beim bisherigen Satz,
+  Leinwand **1500 × 1000**, mittig.
+
+`slice-ny-bighog` hat eine echte Luecke von 226 px — der Zwischenraum in einer
+Belagsschlaufe, die ueber die Kante schwingt. Im Original ebenso vorhanden (551 px).
+**Nicht fuellen.**
+
+### 18.4 Hochaufloeste Quellen liegen ausserhalb des Repos
+
+`/Users/efeelbagli/Desktop/MOTO/MOTO-Originalbilder/` enthaelt die beiden Quellordner
+(zusammen 168 MB). Sie lagen zunaechst unter `assets/images/` und waeren damit ins Repo
+und auf Netlify gelangt. **Grosse Quelldateien gehoeren nie unter `assets/`** — alles
+dort wird ausgeliefert.
+
+### 18.5 Live-Pruefung am 03.12.2026
+
+| Pruefpunkt | Ergebnis |
+|---|---|
+| 20 Bilder live = lokal (MD5) | siehe Abschlussbericht des Laufs |
+| Ganze Pizzen, sichtbare Breite | 618,6 px bei allen zehn, Spanne **0,0 %** (vorher 2,2 %) |
+| Stuecke, Flaechenspanne | **0,2 %**; Breitenspanne 6,4 % (vorher 12 %) |
+| Mittlere Karte beschnitten | nie, bei 1440 / 834 / 390 |
+| Horizontaler Overflow / Console Errors | keiner / keine |
+| Detroit, MOTO MENUES (8), MO MISU (6), Getraenke (8) | unveraendert |
