@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 03.12.2026 · **Live auf motopizza.de:** `<Korrektur-Commit>` · Working Tree sauber
+**Stand:** 03.12.2026 · **Live auf motopizza.de:** `523d332` · Working Tree sauber
 
 > **Zuerst Abschnitt 18 lesen**, dann 17, 16 und 15. Abschnitt 16 beschreibt den aktuellen, live
 > geprüften Stand der MOTO MENÜS; Abschnitt 15 bleibt für Aufbau, Carousel und die
