@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 03.12.2026 · **Live auf motopizza.de:** `e549372` + Detroit-Austausch · Working Tree sauber
+**Stand:** 03.12.2026 · **Live auf motopizza.de:** `66385ff` · Working Tree sauber
 
 > **Zuerst Abschnitt 18 lesen**, dann 17, 16 und 15. Abschnitt 16 beschreibt den aktuellen, live
 > geprüften Stand der MOTO MENÜS; Abschnitt 15 bleibt für Aufbau, Carousel und die
@@ -333,7 +333,9 @@ Franchise-Anfrage, Datei in Airtable, beide Franchise-E-Mails.
 
 ### Optional
 
-- Standort-Dropdown Karriere: nur `Berlin- Alexanderplatz`; Cuvrystraße könnte ergänzt werden
+- Standort-Dropdown Karriere: nur `Berlin- Alexanderplatz`. Der Wert geht wörtlich in das
+  Airtable-Single-Select Standort und darf nicht ohne Abgleich mit Airtable geändert
+  werden. Die Filialadresse steht dort bewusst nicht.
 - `README.md` ist veraltet
 
 ---
@@ -912,3 +914,30 @@ Quellordner gesichert unter `~/Desktop/MOTO/MOTO-Originalbilder/2200x1368  PX Tr
 | Detroit ganze Pizzen, sichtbare Breite | 613,8 px bei allen zehn, Spanne **0,00 %** |
 | Detroit Stueckpizzen | unveraendert |
 | MOTO MENUES (8), MO MISU (6), Getraenke (8) | unveraendert |
+
+### 18.7 Standortadresse geändert am 03.12.2026
+
+Alt: `Cuvrystraße 49, 10997 Berlin` → neu: **`Chausseestraße 2 · 10115 Berlin`**
+
+Die Adresse steht an genau **drei** Stellen im Projekt:
+
+| Datei | Stelle |
+|---|---|
+| `index.html` | Zeile ~653, `order__row` im Bereich HUNGER? HOL DIR MOTO. |
+| `faq.html` | Zeile ~83, Antwort auf die Standortfrage |
+| `data/menu.js` | `MOTO_INFO.address` |
+
+In der FAQ steht sie im Fließtext und behält dort das Komma
+(`In der Chausseestraße 2, 10115 Berlin.`); der Mittelpunkt wäre im Satz unlesbar.
+
+**`MOTO_INFO` wird von keinem Skript ausgelesen** — es spiegelt nur, was in
+`index.html` fest steht. Beim Ändern beide Stellen anfassen, sonst driften sie
+auseinander.
+
+Was es im Projekt **nicht** gibt und deshalb nicht angepasst werden musste: keine
+Google-Maps- oder Routenlinks, keine strukturierten Daten (kein JSON-LD, kein
+`PostalAddress`), keine Geo-Metatags, keine Adresse im Footer (nur Logo und
+Copyright-Zeile), keine Adresse auf der Allergene-, Karriere- oder
+Dein-Store-Seite.
+
+Telefonnummer (`030 000 000 00`) und Lieferzone (`PLZ 10101`) blieben unverändert.
