@@ -453,7 +453,7 @@ const MOTO_DRINKS = [
 ];
 
 const MOTO_INFO = {
-  address: "Cuvrystraße 49, 10997 Berlin",
+  address: "Chausseestraße 2 · 10115 Berlin",
   phone: "030 000 000 00",
   site: "www.motopizza.de",
   hoursLine1: "Mo. – Do. durchgehend geöffnet",
