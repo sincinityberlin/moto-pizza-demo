@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 03.12.2026 · **Live auf motopizza.de:** `66385ff` · Working Tree sauber
+**Stand:** 03.12.2026 · **Live auf motopizza.de:** `<Korrektur-Commit>` · Working Tree sauber
 
 > **Zuerst Abschnitt 18 lesen**, dann 17, 16 und 15. Abschnitt 16 beschreibt den aktuellen, live
 > geprüften Stand der MOTO MENÜS; Abschnitt 15 bleibt für Aufbau, Carousel und die
@@ -917,7 +917,7 @@ Quellordner gesichert unter `~/Desktop/MOTO/MOTO-Originalbilder/2200x1368  PX Tr
 
 ### 18.7 Standortadresse geändert am 03.12.2026
 
-Alt: `Cuvrystraße 49, 10997 Berlin` → neu: **`Chausseestraße 2 · 10115 Berlin`**
+Alt: `Cuvrystraße 49, 10997 Berlin` → neu: **`Chausseestraße 2, 10115 Berlin`**
 
 Die Adresse steht an genau **drei** Stellen im Projekt:
 
@@ -927,8 +927,9 @@ Die Adresse steht an genau **drei** Stellen im Projekt:
 | `faq.html` | Zeile ~83, Antwort auf die Standortfrage |
 | `data/menu.js` | `MOTO_INFO.address` |
 
-In der FAQ steht sie im Fließtext und behält dort das Komma
-(`In der Chausseestraße 2, 10115 Berlin.`); der Mittelpunkt wäre im Satz unlesbar.
+Geschrieben wird sie an allen drei Stellen mit **Komma**, nicht mit Trennpunkt.
+Die erste Fassung nutzte `Chausseestraße 2 · 10115 Berlin`; das wurde am selben Tag
+auf Wunsch zum Komma korrigiert.
 
 **`MOTO_INFO` wird von keinem Skript ausgelesen** — es spiegelt nur, was in
 `index.html` fest steht. Beim Ändern beide Stellen anfassen, sonst driften sie
@@ -940,4 +941,11 @@ Google-Maps- oder Routenlinks, keine strukturierten Daten (kein JSON-LD, kein
 Copyright-Zeile), keine Adresse auf der Allergene-, Karriere- oder
 Dein-Store-Seite.
 
-Telefonnummer (`030 000 000 00`) und Lieferzone (`PLZ 10101`) blieben unverändert.
+Die Telefonnummer (`030 000 000 00`) blieb unverändert.
+
+**Lieferzone:** die angezeigte Postleitzahl wurde von `PLZ 10101` auf **`PLZ 10115`**
+geändert — an zwei Stellen, `index.html` (`order__row` Lieferzone) und
+`MOTO_INFO.deliveryZip`. Das ist reine Anzeige; **am tatsächlichen Liefergebiet wurde
+nichts geändert**, dafür gibt es im Projekt ohnehin keine Logik. Die FAQ nennt keine
+konkrete Postleitzahl, sondern verweist auf den Standortbereich — dort war nichts
+anzupassen.

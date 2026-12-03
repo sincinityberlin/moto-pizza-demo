@@ -453,10 +453,10 @@ const MOTO_DRINKS = [
 ];
 
 const MOTO_INFO = {
-  address: "Chausseestraße 2 · 10115 Berlin",
+  address: "Chausseestraße 2, 10115 Berlin",
   phone: "030 000 000 00",
   site: "www.motopizza.de",
   hoursLine1: "Mo. – Do. durchgehend geöffnet",
   hoursLine2: "Fr. – So. durchgehend geöffnet",
-  deliveryZip: "10101",
+  deliveryZip: "10115",
 };
