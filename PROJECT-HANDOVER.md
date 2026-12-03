@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 03.12.2026 · **Live auf motopizza.de:** `<wird nach dem Push eingetragen>` · Working Tree sauber
+**Stand:** 03.12.2026 · **Live auf motopizza.de:** `e549372` + Detroit-Austausch · Working Tree sauber
 
 > **Zuerst Abschnitt 18 lesen**, dann 17, 16 und 15. Abschnitt 16 beschreibt den aktuellen, live
 > geprüften Stand der MOTO MENÜS; Abschnitt 15 bleibt für Aufbau, Carousel und die
@@ -868,7 +868,39 @@ Belagsschlaufe, die ueber die Kante schwingt. Im Original ebenso vorhanden (551 
 und auf Netlify gelangt. **Grosse Quelldateien gehoeren nie unter `assets/`** — alles
 dort wird ausgeliefert.
 
-### 18.5 Live-Pruefung am 03.12.2026
+### 18.5 Detroit-Ganzpizzen aus den 2200-px-Quellen
+
+Am selben Tag wurden auch die zehn **ganzen Detroit-Pizzen** ersetzt. Quelle:
+`2200x1368 PX Trasparent` mit zehn Dateien à 2200 × 1368 px und fertigem Alphakanal,
+Namen in Grossbuchstaben (MOTO_, PEPPERONI KING, BEEF LOVER, HONEY INFERNO, BIG HOG,
+LEMON SHRIMP, CREME DE POULET, ROOT, PLANT, FRICO) — eindeutig den zehn Sorten
+zuzuordnen.
+
+**Nur die ganzen Pizzen.** Anders als beim New-York-Satz enthaelt der Ordner keine
+Stueck-Varianten; `slice-<id>.png` bleibt unveraendert.
+
+Detroit-Pizzen sind rechteckige Bleche in Schraegsicht. Der Groessenvergleich ist die
+lange Kante, also die sichtbare **Breite** — so rendert das Karussell ohnehin
+(breitenbegrenzt ueber `max-width: 98%`). Alle zehn: **1866 px sichtbare Breite** auf
+Leinwand **1926 × 1011**, mittig.
+
+Der Rand ist derselbe Anteil wie beim bisherigen Satz: dort waren 1066 von 1100
+Leinwandbreite sichtbar, also 96,9 %, und genau dieser Anteil ist uebernommen. Damit
+rendert die Pizza exakt so gross wie zuvor. **Ein groesserer Rand verkleinert die
+Pizza, ein fehlender drueckt ihre Ecken an die Leinwandkante.**
+
+Die Skalierungsfaktoren liegen zwischen 0,989 und 1,011 — praktisch kein Resampling.
+Die neuen Fotos sind flacher aufgenommen als die alten: Seitenverhaeltnis 1,904 bis
+1,985 statt zuvor einheitlich 1,69. Bei gleicher Breite unterscheiden sich die Hoehen
+deshalb um 4,2 %; verzerrt wird nichts.
+
+Kleine Luecken in einigen Dateien (8 bis 951 px) sind echte Zwischenraeume zwischen
+Belagstuecken am Rand, im Original ebenso vorhanden. **Nicht fuellen.**
+
+Quellordner gesichert unter `~/Desktop/MOTO/MOTO-Originalbilder/2200x1368  PX Trasparent`
+(29 MB), nicht im Repo.
+
+### 18.6 Live-Pruefung am 03.12.2026
 
 | Pruefpunkt | Ergebnis |
 |---|---|
@@ -877,4 +909,6 @@ dort wird ausgeliefert.
 | Stuecke, Flaechenspanne | **0,2 %**; Breitenspanne 6,4 % (vorher 12 %) |
 | Mittlere Karte beschnitten | nie, bei 1440 / 834 / 390 |
 | Horizontaler Overflow / Console Errors | keiner / keine |
-| Detroit, MOTO MENUES (8), MO MISU (6), Getraenke (8) | unveraendert |
+| Detroit ganze Pizzen, sichtbare Breite | 613,8 px bei allen zehn, Spanne **0,00 %** |
+| Detroit Stueckpizzen | unveraendert |
+| MOTO MENUES (8), MO MISU (6), Getraenke (8) | unveraendert |
