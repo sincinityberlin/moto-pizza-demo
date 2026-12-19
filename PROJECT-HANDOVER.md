@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 19.12.2026 · **Live auf motopizza.de:** `3c71e6b` · Working Tree sauber
+**Stand:** 19.12.2026 · **Live auf motopizza.de:** `PLATZHALTER` · Working Tree sauber
 
 > **Zuerst Abschnitt 19 lesen** — der 19.12.2026 hat mehr verändert als jeder Tag davor:
 > Preise, Verkaufsformen, Getränke, Delivery Deals und die Bildergalerie.
@@ -1055,7 +1055,7 @@ Alle acht alten Einträge sind **byte-identisch** geblieben (maschinell verglich
 | Reihenfolge | Produkt | Preis |
 |---|---|---|
 | 01 | Coca-Cola · Original Taste · 0,5 l | 2,50 |
-| 02 | Coca-Cola · Light · 0,5 l | **Preis folgt** |
+| 02 | Coca-Cola · Light · 0,5 l | 2,50 |
 | 03 | Coca-Cola · Zero Sugar · 0,5 l | 2,50 |
 | 04 | Fanta · Orange · 0,5 l | 2,50 |
 | 05 | Mezzo Mix · Cola + Orange · 0,5 l | 2,50 |
@@ -1063,10 +1063,11 @@ Alle acht alten Einträge sind **byte-identisch** geblieben (maschinell verglich
 | 09–12 | San Pellegrino (4 Sorten) | 3,90 |
 | 13 | S.Pellegrino Sprudel | 5,00 |
 
-**Coca-Cola Light hat bewusst keinen Preis.** Die Excel führt Coca Cola, Cola Zero,
-Fanta, Sprite und Mezzo Mix — Light kommt dort nicht vor. `price: ""` rendert
-„Preis folgt"; das ist besser, als den Preis einer anderen Sorte zu übernehmen.
-Sobald der Preis vorliegt: nur `price` in `data/menu.js` setzen, sonst nichts.
+**Coca-Cola Light stand zunächst ohne Preis.** Die Excel führt Coca Cola, Cola Zero,
+Fanta, Sprite und Mezzo Mix — Light kommt dort nicht vor, also blieb `price: ""` und
+die Karte zeigte „Preis folgt". Noch am 19.12.2026 hat der Betreiber **2,50 €**
+ausdrücklich nachgereicht (siehe Abschnitt 20); der Wert steht jetzt drin. Alle fünf
+Flaschen zeigen damit denselben Preis und dieselbe Pfandzeile.
 
 **Sprite steht in der Excel, ist aber nicht angelegt** — es gibt kein Produktbild.
 
@@ -1149,7 +1150,7 @@ Drei Gruppen werden nicht mehr referenziert, liegen aber weiter im Repo und werd
 
 ### 19.9 Offene Punkte
 
-1. **Coca-Cola Light** hat keinen Preis (siehe 19.5).
+1. ~~Coca-Cola Light ohne Preis~~ — am 19.12.2026 erledigt, siehe Abschnitt 20.
 2. **Sprite** steht in der Excel, fehlt als Produkt — es braucht ein Flaschenbild.
 3. **Zusatzstoffe der Cola-Produkte** (Farbstoff, Coffein, Süßungsmittel) sind nicht
    deklariert, die Legende kennt keine Codes dafür.
@@ -1159,3 +1160,75 @@ Drei Gruppen werden nicht mehr referenziert, liegen aber weiter im Repo und werd
 5. **„ab" auf den Dealkarten:** die Karten zeigen „ab 27,90 €". Die Excel nennt je Deal
    genau eine Zahl. Ob „ab" bleibt, ist nicht entschieden.
 6. **Verwaiste Bilddateien** (19.8), zusammen rund 58 MB.
+
+
+---
+
+## 20. NACHTRAG — 19.12.2026, nach der Veröffentlichung von `3c71e6b`
+
+Zwei Korrekturen, gemeinsam veröffentlicht als `PLATZHALTER`.
+
+### 20.1 Coca-Cola Light: 2,50 €
+
+Der Preis stand in der Excel nicht und wurde vom Betreiber nachgereicht. In
+`data/menu.js` ist nur `price` gesetzt; `deposit: "0,25"` stand schon vorher da.
+Die Karte rendert dadurch automatisch dieselbe Preis- und Pfandzeile wie die anderen
+vier Flaschen — der `--soon`-Modifikator entfällt von selbst, sobald `price` nicht
+mehr leer ist. **Es war keine Änderung an CSS oder JS nötig.**
+
+### 20.2 Die Bildergalerie blieb stehen — Ursache und Behebung
+
+**Symptom:** der Streifen hielt scheinbar grundlos an, auf dem Telefon teils dauerhaft.
+
+**Ursache**, eine einzige Zeile in `css/style.css`:
+
+```css
+.gallery:hover .gallery__track { animation-play-state: paused; }
+```
+
+Der Streifen läuft über die **volle Seitenbreite**. Der Mauszeiger muss ihn also gar
+nicht ansteuern — er fährt beim Scrollen darüber, und die Animation hält an. Auf
+Touchgeräten ist es gravierender: ein Tipp hinterlässt dort einen **klebenden
+Hover-Zustand**, der bis zum nächsten Tipp an anderer Stelle bestehen bleibt. Der
+Streifen stand dann dauerhaft still.
+
+**Nachgewiesen, nicht vermutet.** Auf der damals noch alten Live-Version mit echtem
+Mauszeiger über der Galerie: `animation-play-state: paused`, Bewegung **0,00 px in
+3 Sekunden**. Mit der Korrektur an derselben Stelle: `running`, **153,9 px in
+3 Sekunden**. Und nach einem echten Tipp bei 390 px Breite meldet die Galerie
+`:hover === true` — also genau den klebenden Zustand — und läuft mit 142,3 bzw.
+143,1 px je 3 Sekunden trotzdem weiter.
+
+**Behebung:** die Hover-Regel ist ersatzlos entfernt. **Nicht wieder einbauen.**
+
+An ihre Stelle tritt der richtige Hebel für Leute, die weniger Bewegung wollen:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .gallery__track { animation: none; }
+}
+```
+
+Das ist die Systemeinstellung des Besuchers, nicht sein Mauszeiger. Für alle anderen
+ändert sich dadurch nichts.
+
+**Laufrichtung:** unverändert. Die Keyframes gehen `translateX(0)` → `translateX(-50%)`,
+die Bahn wandert also nach links und die Bilder ziehen nach links aus dem Bild —
+gemessen, nicht geschätzt. Daran wurde nichts gedreht. Wer die Gegenrichtung will,
+ändert ausschliesslich `@keyframes galleryScroll`; Nahtlosigkeit und Tempo bleiben
+davon unberührt.
+
+### 20.3 Nach der Korrektur gemessen
+
+| | Desktop 1440 | Tablet 834 | Smartphone 390 |
+|---|---|---|---|
+| Hover-Regel im Stylesheet | 0 | 0 | 0 |
+| `animation-play-state` | running | running | running |
+| Bewegung in 3 s | 197,1 px | 197,1 px | 142,3 px |
+| Tempo | 65,7 px/s | 65,7 px/s | 47,4 px/s |
+| Nahtlosigkeit, Abweichung | 0,0000 px | 0,0000 px | 0,0000 px |
+| Kachel | 420 × 280 | 420 × 280 | 304 × 203 |
+
+Kein horizontaler Überlauf, keine Console-Meldung, 13 verschiedene Motive, alle 26
+Kacheln geladen. Bildgrößen, Abstände, Rundungen und Tempo sind unverändert — es wurde
+ausschließlich die Pause entfernt.

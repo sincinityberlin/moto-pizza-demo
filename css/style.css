@@ -2304,7 +2304,20 @@ body {
   --gallery-pro-bild: 6.6667s;
   animation: galleryScroll calc(var(--gallery-bilder) * var(--gallery-pro-bild)) linear infinite;
 }
-.gallery:hover .gallery__track { animation-play-state: paused; }
+/* KEIN Anhalten bei Hover mehr. Die Regel hiess frueher
+   `.gallery:hover .gallery__track { animation-play-state: paused }` und war
+   die Ursache dafuer, dass der Streifen scheinbar grundlos stehenblieb: der
+   Streifen laeuft ueber die volle Breite, die Maus muss ihn also gar nicht
+   ansteuern — sie faehrt beim Scrollen darueber und er haelt an. Auf dem
+   Telefon ist es schlimmer, weil ein Tipp dort einen klebenden Hover-Zustand
+   hinterlaesst, der bis zum naechsten Tipp woanders bestehen bleibt. Der
+   Streifen stand dann dauerhaft still. Nicht wieder einbauen.
+
+   Wer weniger Bewegung will, sagt das dem System; dafuer steht die Regel
+   unten. Das ist der richtige Hebel dafuer, nicht der Mauszeiger. */
+@media (prefers-reduced-motion: reduce) {
+  .gallery__track { animation: none; }
+}
 /* Kacheln im Querformat 3:2. Seit dem 19.12.2026 sind alle dreizehn Motive
    1536 x 1024 und damit selbst exakt 3:2 — `object-fit: cover` schneidet
    folglich bei keinem einzigen etwas ab, weder oben noch an den Seiten.

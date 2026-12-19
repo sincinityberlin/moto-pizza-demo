@@ -360,9 +360,10 @@ const MOTO_SNACKS = [
    tag so, wie er war, weil für sie keine Menge belegt ist.
 
    Preise: aus der Excel-Preisliste „MOTO Onlien  Speisekarte" (Stand
-   19.12.2026) — Coca Cola, Cola Zero, Fanta und Mezzo Mix je 2,50 €. Nur
-   Coca-Cola Light fehlt dort; dieser Eintrag behält `price: ""`, was
-   renderProductGrid als "Preis folgt" ausgibt, statt eine Zahl zu erfinden.
+   19.12.2026) — Coca Cola, Cola Zero, Fanta und Mezzo Mix je 2,50 €.
+   Coca-Cola Light fehlt in dieser Liste; die 2,50 € dort sind vom Betreiber
+   ausdrücklich nachgereicht und stehen seit dem 19.12.2026 ebenfalls drin.
+   Alle fünf Flaschen zeigen damit denselben Preis und dieselbe Pfandzeile.
    Die Excel führt zusätzlich Sprite, wofür es weder Bild noch Produkt auf
    der Seite gibt — deshalb hier bewusst nicht angelegt.
 
@@ -387,15 +388,14 @@ const MOTO_DRINKS = [
     additives: [],
   },
   {
-    /* Einziger Eintrag ohne Preis: die Excel-Preisliste (Stand 19.12.2026)
-       fuehrt Coca Cola, Cola Zero, Fanta, Sprite und Mezzo Mix — Coca-Cola
-       Light kommt dort nicht vor. Lieber "Preis folgt" als einen Preis von
-       einer anderen Sorte zu uebernehmen. */
+    /* Preis am 19.12.2026 nachgetragen. Die Excel-Preisliste fuehrt Coca-Cola
+       Light nicht; die 2,50 € sind ausdruecklich vom Betreiber bestaetigt
+       und entsprechen den uebrigen 0,5-l-Flaschen. */
     id: "coca-cola-light",
     name: "Coca-Cola",
     tag: "Light · 0,5 l",
     desc: "Die leichte Variante des Klassikers, ohne Zucker.",
-    price: "",
+    price: "2,50",
     deposit: "0,25",
     allergens: [],
     allergensPending: true,
