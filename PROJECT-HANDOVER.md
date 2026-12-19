@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 19.12.2026 · **Live auf motopizza.de:** `PLATZHALTER` · Working Tree sauber
+**Stand:** 19.12.2026 · **Live auf motopizza.de:** `ce99cb6` · Working Tree sauber
 
 > **Zuerst Abschnitt 21 lesen** (Markenfarben, Franchise-Seite), dann 20 und 19.
 > Abschnitt 19 lesen — der 19.12.2026 hat mehr verändert als jeder Tag davor:
@@ -1237,7 +1237,7 @@ ausschließlich die Pause entfernt.
 
 ## 21. DEIN STORE wird Franchise-Landingpage + neue Markenfarben — 19.12.2026
 
-Veröffentlicht als `PLATZHALTER`. Geändert wurden genau drei Dateien:
+Veröffentlicht als `ce99cb6`. Geändert wurden genau drei Dateien:
 `css/style.css`, `dein-store.html` und die neue `js/franchise-page.js`.
 **Keine andere Seite wurde angefasst.**
 
