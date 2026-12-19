@@ -1,8 +1,9 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 19.12.2026 · **Live auf motopizza.de:** `dfd6698` · Working Tree sauber
+**Stand:** 19.12.2026 · **Live auf motopizza.de:** `PLATZHALTER` · Working Tree sauber
 
-> **Zuerst Abschnitt 19 lesen** — der 19.12.2026 hat mehr verändert als jeder Tag davor:
+> **Zuerst Abschnitt 21 lesen** (Markenfarben, Franchise-Seite), dann 20 und 19.
+> Abschnitt 19 lesen — der 19.12.2026 hat mehr verändert als jeder Tag davor:
 > Preise, Verkaufsformen, Getränke, Delivery Deals und die Bildergalerie.
 > Danach 18 (Adresse, Pizzabilder), dann 17, 16 und 15.
 >
@@ -1154,9 +1155,7 @@ Drei Gruppen werden nicht mehr referenziert, liegen aber weiter im Repo und werd
 2. **Sprite** steht in der Excel, fehlt als Produkt — es braucht ein Flaschenbild.
 3. **Zusatzstoffe der Cola-Produkte** (Farbstoff, Coffein, Süßungsmittel) sind nicht
    deklariert, die Legende kennt keine Codes dafür.
-4. **Markenfarben:** die Seite nutzt `--pink: #ec1e8d` und `--blue: #16a3e6`. Als
-   offizielle Werte wurden `#FA0381` und `#0181F0` genannt. Nichts geändert, weil das
-   globale Design-Tokens der ganzen Website sind.
+4. ~~Markenfarben~~ — am 19.12.2026 umgestellt, siehe Abschnitt 21.1.
 5. **„ab" auf den Dealkarten:** die Karten zeigen „ab 27,90 €". Die Excel nennt je Deal
    genau eine Zahl. Ob „ab" bleibt, ist nicht entschieden.
 6. **Verwaiste Bilddateien** (19.8), zusammen rund 58 MB.
@@ -1232,3 +1231,116 @@ davon unberührt.
 Kein horizontaler Überlauf, keine Console-Meldung, 13 verschiedene Motive, alle 26
 Kacheln geladen. Bildgrößen, Abstände, Rundungen und Tempo sind unverändert — es wurde
 ausschließlich die Pause entfernt.
+
+
+---
+
+## 21. DEIN STORE wird Franchise-Landingpage + neue Markenfarben — 19.12.2026
+
+Veröffentlicht als `PLATZHALTER`. Geändert wurden genau drei Dateien:
+`css/style.css`, `dein-store.html` und die neue `js/franchise-page.js`.
+**Keine andere Seite wurde angefasst.**
+
+### 21.1 Markenfarben der ganzen Website umgestellt
+
+Auf ausdrückliche Entscheidung des Betreibers. Die alten Werte stammten laut
+Kommentar „sampled from the MOTO PIZZA logo"; die offiziellen sind andere:
+
+| Token | vorher | jetzt |
+|---|---|---|
+| `--pink` | `#ec1e8d` | **`#fa0381`** (MOTO Pink) |
+| `--blue` | `#16a3e6` | **`#0181f0`** (Detroit Blue) |
+| `--pink-dim` | `#b8156c` | **`#c10263`** |
+
+`--pink-dim` ist nicht geraten: es ist `--pink` mit derselben relativen Abdunklung,
+die `#b8156c` gegenüber `#ec1e8d` hatte — Helligkeit × 0,771 in HSL, Farbton und
+Sättigung unangetastet.
+
+Zusätzlich wurden **12 ausgeschriebene `rgba()`-Stellen** mitgezogen (6 × Pink,
+6 × Blau). Hätte man nur die Tokens geändert, wären Schatten, gestrichelte Ringe und
+Farbschleier auf dem alten Ton hängengeblieben. Im CSS existiert kein alter Wert mehr —
+die Hexcodes kommen nur noch im erklärenden Kommentar vor.
+
+**OFFENER PUNKT — die Logos folgen den Tokens NICHT.** `logo.png` und
+`logo-hero.png` tragen ihre Farben als Pixel in sich:
+
+| Datei | enthaltene Farben | verwendet für |
+|---|---|---|
+| `logo-hero.png` | Weiß + `#16a3e6` (zwei schmale blaue Balken) | großes Hero-Logo der Startseite |
+| `logo.png` | `#ea2b93` + `#009fe3` | Favicon und Kopfzeile aller Unterseiten |
+
+`logo.png` passte schon **vor** dieser Umstellung zu keinem der CSS-Werte — das ist
+keine neue Abweichung. Die Dateien wurden **bewusst nicht umgefärbt**: ein Logo ist ein
+Markenasset, und dafür lag keine Freigabe vor. Wer sie angleichen will, ersetzt im
+Bild `#16a3e6` → `#0181f0` bzw. `#ea2b93` → `#fa0381` und `#009fe3` → `#0181f0`,
+anteilig gewichtet, damit die Kantenpixel weich bleiben.
+
+### 21.2 Franchise-Landingpage
+
+Zwischen Hero und Bewerbungsformular stehen jetzt sieben Abschnitte:
+
+| `data-section` | Inhalt |
+|---|---|
+| `franchise-konzept` | Konzept, Produktliste, drei Store-Bilder |
+| `franchise-warum` | sieben Vorteile als Karten mit Icons |
+| `franchise-system` | sechs Leistungsbereiche, dunkler Block |
+| `franchise-invest` | sieben Kennzahlen-Kacheln + Hinweis |
+| `franchise-formate` | vier Store-Formate |
+| `franchise-weg` | Roadmap mit sieben Schritten an einer Linie |
+| `franchise-cta` | „ARE YOU READY TO GO SQUARE?" + Knopf zum Formular |
+
+**Inhaltliche Quelle** ist die Franchise-Broschüre 2026
+(`~/Desktop/MOTO/Arbeitsanweisung-Franchise-Handbuch/Moto-Laden /MOTO_Pizza_Franchise_Broschuere_2026_V3.pdf`,
+außerhalb des Repos). Zahlen, Formate und Roadmap stammen 1:1 von dort.
+**Nichts dazuerfunden:** keine Umsatz- oder Renditeangaben, keine Vertragskonditionen.
+Der Hinweis unter den Kennzahlen nennt dieselben Vorbehalte wie die Broschüre.
+
+**Benennung und Scoping.** Jede neue Klasse trägt das Präfix `fr-`, und **jede** der
+69 CSS-Regeln hängt an `.page-franchise` — maschinell geprüft. Damit kann nichts davon
+auf die Startseite oder die Karriereseite durchschlagen. Das ist dieselbe Regel, die
+schon für den Formularblock galt.
+
+**Eigene Skriptdatei, und zwar mit Absicht.** Die Einblendungen brauchen einen
+Beobachter für `[data-reveal]`; `js/main.js` bringt den mit, gehört aber der
+Startseite und würde Karussells, Galerie und Hero mitziehen. `js/dein-store.js`
+steuert ausschließlich das Formular und bleibt unberührt. Deshalb gibt es
+**`js/franchise-page.js`** — rund 55 Zeilen, nur der Beobachter, mit derselben
+Mechanik und denselben Klassennamen wie `main.js`.
+
+Ohne diesen Beobachter bliebe die halbe Seite unsichtbar: die globale Regel
+`[data-reveal]` setzt `opacity: 0`, und erst `.is-visible` holt sie zurück.
+
+### 21.3 Das Bewerbungsformular ist unverändert
+
+Maschinell geprüft: der Abschnitt `<section class="career-form" id="franchise-bewerbung">`
+ist **byte-identisch** zum Stand davor (14.815 Zeichen vorher wie nachher).
+`js/dein-store.js`, `netlify/functions/franchise.js` und `netlify.toml` wurden nicht
+angefasst. Durchgespielt: 1/7 → 2/7 → zurück zu 1/7, Eingabe erhalten,
+Fortschrittsbalken und Knopfzustände korrekt.
+
+### 21.4 Zwei Messfallen, die hier keine Fehler waren
+
+**„39 von 61 Einblendungen unsichtbar."** Artefakt eines zu hastigen Testscrolls
+(400 px je 90 ms). Der IntersectionObserver kann Elemente überspringen, die zwischen
+zwei Beobachtungszeitpunkten komplett durchs Bild springen. Mit menschlichem Tempo
+(200 px je 180 ms): **0 von 61** bleiben unsichtbar, auf allen drei Breiten.
+
+**„Der Knopf scrollt nicht richtig zum Formular."** Das Formular ist der **letzte**
+Abschnitt der Seite. Der Browser scrollt bis zum Seitenende (`scrollY` = maximal
+möglich) und kann die Oberkante des Abschnitts deshalb nicht auf `y = 0` bringen —
+sie bleibt 148 px darunter. Formularüberschrift und erstes Eingabefeld sind
+vollständig sichtbar. Das ist das einzig mögliche Ergebnis, kein Fehler.
+
+### 21.5 Geprüft
+
+| | Desktop 1280 | Tablet 834 | Smartphone 390 |
+|---|---|---|---|
+| Einblendungen offen | 0 / 61 | 0 / 61 | 0 / 61 |
+| Vorteile-Karten | 3 Spalten | 2 Spalten | 1 Spalte |
+| Store-Formate | 4 Spalten | 2 Spalten | 1 Spalte |
+| Kennzahlen | 3 Spalten | 2 Spalten | 1 Spalte |
+| Roadmap-Linie | sichtbar | sichtbar | ausgeblendet (unter 620 px) |
+| Querscroll | kein | kein | kein |
+| Kaputte Bilder | 0 | 0 | 0 |
+
+Keine Console-Meldung. Beide Knöpfe (Hero und Abschluss) führen zum Formular.

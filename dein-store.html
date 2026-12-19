@@ -31,12 +31,261 @@
     <div class="career__inner">
       <p class="subpage__kicker">Dein Store</p>
       <h1 class="subpage__title career__title"><span class="hl--pink">DEIN&nbsp;MOTO.</span><br /><span class="hl hl--blue">DEIN&nbsp;STORE.</span></h1>
-      <p class="career__lede">
-        Du willst nicht nur Pizza verkaufen, sondern deinen eigenen MOTO PIZZA Store
-        aufbauen? Werde Franchise-Partner und bring Detroit Style Pizza gemeinsam
-        mit uns an deinen Standort.
+      <p class="career__lede fr-reveal" data-reveal>
+        MOTO PIZZA verbindet authentische Detroit Style Pizza mit modernem Design,
+        einer starken Markenidentität und einem standardisierten Gastronomiekonzept.
+        Gemeinsam bringen wir ein außergewöhnliches Pizza-Erlebnis in neue Städte
+        und schaffen die Grundlage für ein skalierbares Franchise-System.
       </p>
-      <a href="#franchise-bewerbung" class="btn btn--solid btn--big career__cta">Jetzt als Franchise-Partner bewerben</a>
+      <p class="fr-claim" data-reveal style="--d:1">
+        <span class="fr-claim__line">Born in Detroit. Reinvented in Berlin.</span>
+        <span class="fr-claim__line fr-claim__line--blue">More Cheese. More Crunch. More Detroit.</span>
+      </p>
+      <a href="#franchise-bewerbung" class="btn btn--solid btn--big career__cta" data-reveal style="--d:2">Jetzt als Franchise-Partner bewerben</a>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       FRANCHISE-LANDINGPAGE (19.12.2026)
+       Alles zwischen Hero und Bewerbungsformular. Jede Klasse traegt das
+       Praefix fr- und jede CSS-Regel haengt an .page-franchise — damit kann
+       nichts davon auf die Startseite oder die Karriereseite durchschlagen.
+
+       Die Zahlen, Formate und Roadmap-Schritte stammen 1:1 aus der
+       Franchise-Broschuere 2026 (ausserhalb des Repos). Hier wird nichts
+       dazuerfunden: keine Umsatzversprechen, keine Renditeangaben, keine
+       Vertragskonditionen.
+
+       Die Einblendungen nutzen dasselbe [data-reveal] wie der Rest der Seite;
+       den Beobachter dafuer bringt js/franchise-page.js mit, weil
+       js/dein-store.js ausschliesslich das Formular steuert und unberuehrt
+       bleibt.
+       ========================================================================== -->
+
+  <!-- ---- 1. Unser Konzept ---- -->
+  <section class="fr fr--konzept" data-section="franchise-konzept">
+    <div class="fr__inner">
+      <header class="fr__head">
+        <p class="fr__kicker" data-reveal><span class="fr__kicker-dot" aria-hidden="true"></span>Unser Konzept</p>
+        <h2 class="fr__title" data-reveal style="--d:1">DETROIT STYLE.<br /><span class="hl--blue">BERLIN ATTITUDE.</span></h2>
+        <p class="fr__lede" data-reveal style="--d:2">
+          Ein klares Kernprodukt, ein wiedererkennbarer Auftritt und ein Betrieb,
+          der sich wiederholen lässt — darauf ist MOTO PIZZA gebaut.
+        </p>
+      </header>
+
+      <div class="fr-konzept">
+        <figure class="fr-konzept__bild" data-reveal="scale">
+          <img src="assets/images/pizza-moto.png" alt="MOTO Detroit Style Pizza, eckig, mit karamellisiertem Käserand" width="1926" height="1011" loading="lazy" decoding="async" />
+        </figure>
+        <div class="fr-konzept__text">
+          <h3 class="fr-konzept__sub" data-reveal>Das Produkt</h3>
+          <ul class="fr-liste" data-reveal style="--d:1">
+            <li>Authentische Detroit Style Pizza</li>
+            <li>Eckige Pizza mit luftigem Teig</li>
+            <li>Knuspriger, karamellisierter Käserand</li>
+            <li>Käse bis zur Kante</li>
+          </ul>
+          <h3 class="fr-konzept__sub" data-reveal style="--d:2">Store und Vertrieb</h3>
+          <ul class="fr-liste" data-reveal style="--d:3">
+            <li>Auffälliges und modernes Store-Design</li>
+            <li>Ausgerichtet auf Delivery, Take-away und Restaurantgeschäft</li>
+            <li>Digitale Bestellmöglichkeiten</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fr-bilder">
+        <figure class="fr-bilder__item" data-reveal="scale">
+          <img src="assets/images/gallery-11.jpg" alt="Thekenbereich eines MOTO Stores mit digitalen Menütafeln und Pizzakartons" width="1200" height="800" loading="lazy" decoding="async" />
+          <figcaption>Offene Produktpräsentation, digitale Menuboards</figcaption>
+        </figure>
+        <figure class="fr-bilder__item" data-reveal="scale" style="--d:1">
+          <img src="assets/images/gallery-10.jpg" alt="Gästebereich eines MOTO Stores mit MOTO MAX Wandgrafik" width="1200" height="800" loading="lazy" decoding="async" />
+          <figcaption>Heller Gästebereich in den Markenfarben</figcaption>
+        </figure>
+        <figure class="fr-bilder__item" data-reveal="scale" style="--d:2">
+          <img src="assets/images/gallery-13.jpg" alt="Beleuchtete MOTO Außenfassade mit dem pinken MOTO Lieferfahrzeug" width="1200" height="800" loading="lazy" decoding="async" />
+          <figcaption>Fassade und Fahrzeug als sichtbare Markenfläche</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---- 2. Warum MOTO? ---- -->
+  <section class="fr fr--warum" data-section="franchise-warum">
+    <div class="fr__inner">
+      <header class="fr__head">
+        <p class="fr__kicker" data-reveal><span class="fr__kicker-dot" aria-hidden="true"></span>Warum MOTO?</p>
+        <h2 class="fr__title" data-reveal style="--d:1">SIEBEN GRÜNDE,<br /><span class="hl--pink">ECKIG ZU DENKEN.</span></h2>
+      </header>
+
+      <ul class="fr-karten fr-karten--sieben">
+        <li class="fr-karte" data-reveal style="--d:0">
+          <span class="fr-karte__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6.1L12 16.8 6.6 19.7l1.2-6.1-4.5-4.2 6.1-.8z"/></svg></span>
+          <h3>Auffällige Markenidentität</h3>
+          <p>Neon Pink, Detroit Blue und ein konsequenter Illustrationsstil — vom Store bis zum Lieferfahrzeug.</p>
+        </li>
+        <li class="fr-karte" data-reveal style="--d:1">
+          <span class="fr-karte__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <h3>Klare Marktpositionierung</h3>
+          <p>Ein Kernprodukt statt einer beliebigen Karte: Detroit Style Pizza, eckig und unverwechselbar.</p>
+        </li>
+        <li class="fr-karte" data-reveal style="--d:2">
+          <span class="fr-karte__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h10M4 12h16M4 17h7"/><path d="M17 5l3 3-3 3"/></svg></span>
+          <h3>Standardisierte Prozesse</h3>
+          <p>Rezepturen, Portionierung und Abläufe sind definiert — in jedem Store auf dieselbe Weise.</p>
+        </li>
+        <li class="fr-karte" data-reveal style="--d:3">
+          <span class="fr-karte__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16V8h11v8z"/><path d="M14 11h3.5l2.5 3v2h-6z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+          <h3>Starkes Delivery- und Take-away-Konzept</h3>
+          <p>Das Produkt ist für den Transport gemacht — die Box ist Teil der Marke, nicht nur Verpackung.</p>
+        </li>
+        <li class="fr-karte" data-reveal style="--d:4">
+          <span class="fr-karte__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span>
+          <h3>Online- und App-Bestellungen</h3>
+          <p>Digitale Bestellwege gehören zum Konzept, nicht als Zusatz, sondern als Teil des Betriebs.</p>
+        </li>
+        <li class="fr-karte" data-reveal style="--d:5">
+          <span class="fr-karte__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11.5a7.5 7.5 0 1 1 3 6v3.5l-3-1.8z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>
+          <h3>Social Media Power</h3>
+          <p>Ein Auftritt, der fotografiert wird: Farben, Formate und Motive sind auf Sichtbarkeit angelegt.</p>
+        </li>
+        <li class="fr-karte" data-reveal style="--d:6">
+          <span class="fr-karte__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 19v-5M12.5 19v-9M17 19v-6"/></svg></span>
+          <h3>Skalierbares Franchise-System</h3>
+          <p>Vier Store-Formate und ein durchgängiges Handbuch machen den nächsten Standort wiederholbar.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---- 3. Unser Franchise-System ---- -->
+  <section class="fr fr--system" data-section="franchise-system">
+    <div class="fr__inner">
+      <header class="fr__head">
+        <p class="fr__kicker fr__kicker--hell" data-reveal><span class="fr__kicker-dot" aria-hidden="true"></span>Unser Franchise-System</p>
+        <h2 class="fr__title fr__title--hell" data-reveal style="--d:1">DU FÜHRST DEN STORE.<br /><span class="hl--pink">WIR GEBEN DIR DAS SYSTEM.</span></h2>
+        <p class="fr__lede fr__lede--hell" data-reveal style="--d:2">
+          In diesen sechs Bereichen arbeiten wir mit unseren Partnern zusammen.
+        </p>
+      </header>
+
+      <ol class="fr-system">
+        <li class="fr-system__item" data-reveal="left" style="--d:0">
+          <span class="fr-system__nr" aria-hidden="true">01</span>
+          <div><h3>Marke und Store-Design</h3><p>Logo, Farben, Designrichtlinien und die Übersetzung der Markenwelt in die Fläche.</p></div>
+        </li>
+        <li class="fr-system__item" data-reveal="left" style="--d:1">
+          <span class="fr-system__nr" aria-hidden="true">02</span>
+          <div><h3>Rezepturen und Arbeitsprozesse</h3><p>Rezepturen, Portionierung und definierte Abläufe für Küche, Verkauf und Qualitätskontrolle.</p></div>
+        </li>
+        <li class="fr-system__item" data-reveal="left" style="--d:2">
+          <span class="fr-system__nr" aria-hidden="true">03</span>
+          <div><h3>Standortsuche und Planung</h3><p>Unterstützung bei der Prüfung von Fläche und Potenzial sowie bei Flächenplanung und Technik.</p></div>
+        </li>
+        <li class="fr-system__item" data-reveal="left" style="--d:3">
+          <span class="fr-system__nr" aria-hidden="true">04</span>
+          <div><h3>Training und Eröffnung</h3><p>Vorbereitung des Franchise-Partners und seines Teams bis zum Opening.</p></div>
+        </li>
+        <li class="fr-system__item" data-reveal="left" style="--d:4">
+          <span class="fr-system__nr" aria-hidden="true">05</span>
+          <div><h3>Marketing und Social Media</h3><p>Opening-Kampagne, Social Media, lokale Kampagnen und Werbemittel.</p></div>
+        </li>
+        <li class="fr-system__item" data-reveal="left" style="--d:5">
+          <span class="fr-system__nr" aria-hidden="true">06</span>
+          <div><h3>Delivery und Take-away</h3><p>Abläufe für das Liefergeschäft, Verpackung und den Auftritt auf der Straße.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ---- 4. Dein Investment ---- -->
+  <section class="fr fr--invest" data-section="franchise-invest">
+    <div class="fr__inner">
+      <header class="fr__head">
+        <p class="fr__kicker" data-reveal><span class="fr__kicker-dot" aria-hidden="true"></span>Dein Investment</p>
+        <h2 class="fr__title" data-reveal style="--d:1">DIE WICHTIGSTEN<br /><span class="hl--blue">ECKDATEN.</span></h2>
+      </header>
+
+      <dl class="fr-zahlen">
+        <div class="fr-zahl" data-reveal style="--d:0"><dt class="fr-zahl__wert">ab 150.000&nbsp;€</dt><dd class="fr-zahl__label">Investitionsrahmen</dd></div>
+        <div class="fr-zahl" data-reveal style="--d:1"><dt class="fr-zahl__wert">15.000&nbsp;€</dt><dd class="fr-zahl__label">Einstiegsgebühr</dd></div>
+        <div class="fr-zahl" data-reveal style="--d:2"><dt class="fr-zahl__wert">6&nbsp;%</dt><dd class="fr-zahl__label">Franchisegebühr</dd></div>
+        <div class="fr-zahl" data-reveal style="--d:3"><dt class="fr-zahl__wert">1&nbsp;%</dt><dd class="fr-zahl__label">Marketinggebühr</dd></div>
+        <div class="fr-zahl" data-reveal style="--d:4"><dt class="fr-zahl__wert">ab 80&nbsp;m²</dt><dd class="fr-zahl__label">Benötigte Fläche</dd></div>
+        <div class="fr-zahl" data-reveal style="--d:5"><dt class="fr-zahl__wert">ab 5</dt><dd class="fr-zahl__label">Mitarbeiter</dd></div>
+        <div class="fr-zahl fr-zahl--weit" data-reveal style="--d:6"><dt class="fr-zahl__wert">ca. 3 Monate</dt><dd class="fr-zahl__label">Erwartete Eröffnungsdauer</dd></div>
+      </dl>
+
+      <p class="fr-hinweis" data-reveal style="--d:7">
+        Kosten, Flächenbedarf, Personalbedarf und Zeitrahmen können je nach Standort,
+        Store-Format, Ausbauzustand, Technik, Mietkonditionen und behördlichen
+        Anforderungen abweichen.
+      </p>
+    </div>
+  </section>
+
+  <!-- ---- 5. Store-Formate ---- -->
+  <section class="fr fr--formate" data-section="franchise-formate">
+    <div class="fr__inner">
+      <header class="fr__head">
+        <p class="fr__kicker" data-reveal><span class="fr__kicker-dot" aria-hidden="true"></span>Unsere Store-Formate</p>
+        <h2 class="fr__title" data-reveal style="--d:1">VIER WEGE,<br /><span class="hl--pink">MOTO ZU BAUEN.</span></h2>
+      </header>
+
+      <ul class="fr-karten fr-karten--vier">
+        <li class="fr-format" data-reveal style="--d:0">
+          <span class="fr-format__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 16V8h11v8z"/><path d="M14 11h3.5l2.5 3v2h-6z"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+          <h3>Delivery &amp; Take-away</h3>
+          <p>Ein auf Liefergeschäft und Abholung ausgerichtetes Store-Konzept.</p>
+        </li>
+        <li class="fr-format" data-reveal style="--d:1">
+          <span class="fr-format__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 9-11.5h-6.5z"/></svg></span>
+          <h3>Express</h3>
+          <p>Ein kompaktes Konzept für schnelle Bestellungen und hochfrequentierte Standorte.</p>
+        </li>
+        <li class="fr-format" data-reveal style="--d:2">
+          <span class="fr-format__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 9.5L5 4.5h14l1.5 5z"/><path d="M5 9.5v10h14v-10"/><path d="M9.5 19.5v-5h5v5"/></svg></span>
+          <h3>MOTO Store</h3>
+          <p>Das vollständige MOTO-Markenerlebnis mit Gastronomiefläche, Abholung und Liefergeschäft.</p>
+        </li>
+        <li class="fr-format" data-reveal style="--d:3">
+          <span class="fr-format__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 5.2 5.6.7-4.1 3.9 1.1 5.7-5-2.7-5 2.7 1.1-5.7L4 8.4l5.6-.7z"/><path d="M12 18.5v3"/></svg></span>
+          <h3>Flagship</h3>
+          <p>Ein repräsentativer Standort mit besonders starker Markenpräsenz.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ---- 6. Roadmap ---- -->
+  <section class="fr fr--weg" data-section="franchise-weg">
+    <div class="fr__inner">
+      <header class="fr__head">
+        <p class="fr__kicker" data-reveal><span class="fr__kicker-dot" aria-hidden="true"></span>Dein Weg zum eigenen MOTO Store</p>
+        <h2 class="fr__title" data-reveal style="--d:1">VOM ERSTEN GESPRÄCH<br /><span class="hl--blue">BIS ZUM OPENING.</span></h2>
+      </header>
+
+      <ol class="fr-weg">
+        <li class="fr-weg__schritt" data-reveal style="--d:0"><span class="fr-weg__nr">01</span><div><h3>Kontakt</h3><p>Du stellst dich vor und nennst uns deine Wunschregion.</p></div></li>
+        <li class="fr-weg__schritt" data-reveal style="--d:1"><span class="fr-weg__nr">02</span><div><h3>Kennenlernen</h3><p>Wir sprechen über Konzept, Ziele und gegenseitige Erwartungen.</p></div></li>
+        <li class="fr-weg__schritt" data-reveal style="--d:2"><span class="fr-weg__nr">03</span><div><h3>Standort</h3><p>Fläche und Potenzial werden gemeinsam geprüft.</p></div></li>
+        <li class="fr-weg__schritt" data-reveal style="--d:3"><span class="fr-weg__nr">04</span><div><h3>Planung</h3><p>Küche, Technik und Store werden geplant und vorbereitet.</p></div></li>
+        <li class="fr-weg__schritt" data-reveal style="--d:4"><span class="fr-weg__nr">05</span><div><h3>Training</h3><p>Du und dein Team werdet auf den Betrieb vorbereitet.</p></div></li>
+        <li class="fr-weg__schritt" data-reveal style="--d:5"><span class="fr-weg__nr">06</span><div><h3>Opening</h3><p>Dein MOTO geht live — begleitet von der Opening-Kampagne.</p></div></li>
+        <li class="fr-weg__schritt" data-reveal style="--d:6"><span class="fr-weg__nr">07</span><div><h3>Grow</h3><p>Standort und Marke werden gemeinsam weiterentwickelt.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ---- 7. Abschluss vor dem Formular ---- -->
+  <section class="fr fr--cta" data-section="franchise-cta">
+    <div class="fr__inner fr-cta">
+      <h2 class="fr-cta__title" data-reveal>ARE YOU READY<br />TO GO SQUARE?</h2>
+      <p class="fr-cta__sub" data-reveal style="--d:1">Werde MOTO Franchise-Partner.</p>
+      <p class="fr-cta__claim" data-reveal style="--d:2">More Cheese. More Crunch. More Detroit.</p>
+      <a href="#franchise-bewerbung" class="btn btn--solid btn--big fr-cta__btn" data-reveal style="--d:3">Jetzt Franchise-Partner werden</a>
     </div>
   </section>
 
@@ -362,5 +611,6 @@
 </main>
 
 <script src="js/dein-store.js"></script>
+<script src="js/franchise-page.js"></script>
 </body>
 </html>
