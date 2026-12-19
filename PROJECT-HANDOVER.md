@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 19.12.2026 · **Live auf motopizza.de:** `PLATZHALTER` · Working Tree sauber
+**Stand:** 19.12.2026 · **Live auf motopizza.de:** `dfd6698` · Working Tree sauber
 
 > **Zuerst Abschnitt 19 lesen** — der 19.12.2026 hat mehr verändert als jeder Tag davor:
 > Preise, Verkaufsformen, Getränke, Delivery Deals und die Bildergalerie.
@@ -1166,7 +1166,7 @@ Drei Gruppen werden nicht mehr referenziert, liegen aber weiter im Repo und werd
 
 ## 20. NACHTRAG — 19.12.2026, nach der Veröffentlichung von `3c71e6b`
 
-Zwei Korrekturen, gemeinsam veröffentlicht als `PLATZHALTER`.
+Zwei Korrekturen, gemeinsam veröffentlicht als `dfd6698`.
 
 ### 20.1 Coca-Cola Light: 2,50 €
 
