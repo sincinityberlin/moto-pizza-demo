@@ -1,6 +1,6 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 19.12.2026 · **Live auf motopizza.de:** `PLATZHALTER_COMMIT` · Working Tree sauber
+**Stand:** 19.12.2026 · **Live auf motopizza.de:** `3c71e6b` · Working Tree sauber
 
 > **Zuerst Abschnitt 19 lesen** — der 19.12.2026 hat mehr verändert als jeder Tag davor:
 > Preise, Verkaufsformen, Getränke, Delivery Deals und die Bildergalerie.
@@ -956,7 +956,7 @@ anzupassen.
 
 ## 19. AKTUELLER STAND — live geprüft am 19.12.2026
 
-Fünf Änderungen an einem Tag, gemeinsam veröffentlicht. Commit `PLATZHALTER_COMMIT`.
+Fünf Änderungen an einem Tag, gemeinsam veröffentlicht. Commit `3c71e6b`.
 
 ### 19.1 Woher die Preise kommen
 
