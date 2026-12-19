@@ -21,25 +21,21 @@ document.addEventListener("DOMContentLoaded", () => {
      nearly square in file terms, so 0.62 would render them about a third
      smaller than the square pizzas. 0.72 gives the round pizza the same
      width on screen as the square one. */
-  const karussells = {
-    detroit: initPizzaSelector({
-      root: "pizzaSelector", prefix: "sel", data: MOTO_MENU, ratio: 0.62,
-      startVariante: "whole",
-      varianten: {
-        whole: { imgPrefix: "pizza-", ext: "png", alt: "vollständige Detroit Style Pizza" },
-        slice: { imgPrefix: "slice-", ext: "png", alt: "Detroit Style Pizza, ein Stück" },
-      },
-    }),
-    newyork: initPizzaSelector({
-      root: "nySelector", prefix: "ny", data: MOTO_MENU, ratio: 0.72,
-      startVariante: "whole",
-      varianten: {
-        whole: { imgPrefix: "pizza-ny-", ext: "png", alt: "vollständige New York Style Pizza" },
-        slice: { imgPrefix: "slice-ny-", ext: "png", alt: "New York Style Pizza, ein Stück" },
-      },
-    }),
-  };
-  initPizzaStyles(karussells);
+  /* Erst die Preiskarten, dann die Karussells: die Karte bringt das Element
+     mit, in das initPizzaSelector beim ersten Aufbau sofort den Preis der
+     gezeigten Pizza schreibt. Umgekehrt stuende dort einen Wimpernschlag
+     lang nichts. */
+  initPizzaStyles();
+  initPizzaSelector({
+    root: "pizzaSelector", prefix: "sel", data: MOTO_MENU, ratio: 0.62,
+    imgPrefix: "pizza-", ext: "png", alt: "vollständige Detroit Style Pizza",
+    preisFeld: "detroit",
+  });
+  initPizzaSelector({
+    root: "nySelector", prefix: "ny", data: MOTO_MENU, ratio: 0.72,
+    imgPrefix: "pizza-ny-", ext: "png", alt: "vollständige New York Style Pizza",
+    preisFeld: "newyork",
+  });
   renderGallery();
   initMenues();
   renderProductGrid("snacksGrid", MOTO_SNACKS, "snack");
@@ -142,22 +138,21 @@ function initPizzaSelector(cfg) {
     short: id("Short"),
     ingredients: id("Ingredients"),
     allergens: id("Allergens"),
+    // die Preiszeile der Karte unter dem Panel: sie gehoert zur gezeigten
+    // Pizza, nicht zum Stil, und wandert deshalb mit dem Karussell mit
+    preis: id("Preis"),
     // both are optional: an instance whose markup omits them simply never
     // shows them, and every use below is already null-guarded
     pick: id("Pick"),
     top: id("Top"),
   };
 
-  /* Welche Bildstrecke gerade laeuft. Der Wechsel tauscht ausschliesslich
-     src und alt der bereits vorhandenen Slides — kein Neuaufbau, keine
-     Neuvermessung, `pos` bleibt unangetastet. Deshalb springt beim
-     Umschalten weder die Seite noch das Karussell, und die aktuelle Pizza
-     bleibt stehen. Das Rahmenverhaeltnis gehoert zum Karussell, nicht zur
-     Variante, damit sich die Hoehe nie aendert. */
-  let variante = cfg.varianten[cfg.startVariante];
-
-  const bildPfad = (p) => `assets/images/${variante.imgPrefix}${p.id}.${variante.ext}`;
-  const bildAlt = (p) => `${p.name} – ${variante.alt}`;
+  /* Es gibt nur noch eine Bildstrecke: die ganze Pizza. Die frueheren zwei
+     Varianten (ganz / Stueck) und das Umschalten dazwischen sind entfallen,
+     weil online ausschliesslich ganze Pizzen verkauft werden. Damit braucht
+     es auch kein Vorladen einer zweiten Strecke mehr. */
+  const bildPfad = (p) => `assets/images/${cfg.imgPrefix}${p.id}.${cfg.ext}`;
+  const bildAlt = (p) => `${p.name} – ${cfg.alt}`;
 
   const count = data.length;
   const CLONES = 3; // buffer slides per side — also the max steps one flick may cover
@@ -262,6 +257,13 @@ function initPizzaSelector(cfg) {
         els.short.innerHTML = withMotoMark(p.short || p.desc);
         els.ingredients.innerHTML = withMotoMark(p.desc);
         if (els.allergens) els.allergens.innerHTML = allergenLine(p);
+        /* Jede Sorte hat ihren eigenen Preis, und er unterscheidet sich
+           zwischen Detroit und New York. Fehlt er, bleibt die Zeile leer
+           statt eine Zahl von einer anderen Sorte zu zeigen. */
+        if (els.preis) {
+          const betrag = p.preise && p.preise[cfg.preisFeld];
+          els.preis.textContent = betrag ? `${betrag}\u00a0€` : "";
+        }
         // Max' Pick rides along with the panel's own fade, so it appears and
         // disappears with the rest of the copy instead of popping separately
         if (els.pick) els.pick.hidden = !p.maxPick;
@@ -451,153 +453,83 @@ function initPizzaSelector(cfg) {
   measure();
   layout();
   updatePanel(dataIndexOf(Math.round(pos)), true);
-
-  /* Bilder einer Variante in den Browser-Cache holen, ohne sie anzuzeigen.
-     Beim Umschalten stehen sie dann sofort da, statt sichtbar nachzuladen.
-
-     Reihenfolge ab der gerade gezeigten Pizza nach aussen: was man nach dem
-     Klick als Erstes sieht, ist als Erstes da. Nacheinander statt alle auf
-     einmal, damit das Vorladen nichts verdraengt, was gerade wirklich
-     gebraucht wird. Jede Variante wird hoechstens einmal geholt. */
-  const vorgeladen = new Set();
-  function vorladen(name) {
-    const v = cfg.varianten[name];
-    if (!v || vorgeladen.has(name)) return;
-    vorgeladen.add(name);
-
-    const start = dataIndexOf(Math.round(pos));
-    const reihenfolge = data.map((_, i) => data[(start + i) % count]);
-
-    let i = 0;
-    (function weiter() {
-      if (i >= reihenfolge.length) return;
-      const img = new Image();
-      img.onload = img.onerror = weiter;   // auch bei Fehler weitermachen
-      img.src = `assets/images/${v.imgPrefix}${reihenfolge[i++].id}.${v.ext}`;
-    })();
-  }
-
-  /* einmal in Ruhe nachladen, wenn die Seite fertig ist: der Besucher, der
-     nie umschaltet, wartet dadurch auf nichts, und wer umschaltet, findet
-     die Bilder meist schon vor */
-  const spaeterVorladen = () => {
-    Object.keys(cfg.varianten).forEach((name) => {
-      if (name !== cfg.startVariante) vorladen(name);
-    });
-  };
-  if (document.readyState === "complete") setTimeout(spaeterVorladen, 1200);
-  else window.addEventListener("load", () => setTimeout(spaeterVorladen, 1200));
-
-  return {
-    vorladen,
-    setVariante(name) {
-      if (!cfg.varianten[name] || cfg.varianten[name] === variante) return;
-      variante = cfg.varianten[name];
-      slideEls.forEach((el, trackIdx) => {
-        const p = data[dataIndexOf(trackIdx)];
-        const img = el.querySelector("img");
-        img.src = bildPfad(p);
-        img.alt = bildAlt(p);
-      });
-    },
-  };
 }
 
-/* ---------- Verkaufsform waehlen: ganze Pizza oder Stueck ------------------
-   Die beiden Preiskaesten sind selbst der Umschalter. Ein zusaetzliches
-   Bedienelement daneben waere doppelt: die Kaesten nennen ohnehin schon
-   "Ganze Pizza" und "Stueckpizza" samt Preis, also treffen sie die Wahl auch.
-   Das haelt die Sektion frei von einem neuen Modul und zeigt immer genau den
-   Preis, der zur gezeigten Ware gehoert.
+/* ---------- Preiskarte unter dem Karussell -------------------------------
+   Bis zum 19.12.2026 standen hier zwei Kaesten nebeneinander — "Ganze Pizza"
+   und "Stueckpizza" —, die zugleich der Umschalter zwischen beiden
+   Bildstrecken waren. Online werden jetzt ausschliesslich ganze Pizzen
+   verkauft. Damit gibt es nichts mehr zu waehlen: aus dem Schalter wird eine
+   Angabe.
 
-   Der Klick tauscht nur die Bildstrecke des zugehoerigen Karussells. Slide,
-   Nummerierung, Name, Zutaten und Allergene bleiben stehen — es ist dieselbe
-   Pizza, nur ganz oder als Stueck. Deshalb springt beim Wechsel nichts.
+   Geblieben ist genau eine Karte, mittig unter der Produktbeschreibung. Sie
+   sieht aus wie frueher die gewaehlte Karte (dieselbe Klasse is-active,
+   dieselben Farben, derselbe Schatten) — nur ist sie kein Knopf mehr: kein
+   role, kein tabindex, keine Pfeiltasten, kein Hover-Wechsel. Wer nichts
+   waehlen kann, soll auch nichts angeboten bekommen.
 
-   Beschriftung, Zeile und Preis kommen aus MOTO_PIZZA_STYLES in
-   data/menu.js; hier steht kein Text und keine Zahl.
-
-   Echte Radiogroup: ein Tabstopp fuer die Gruppe, Pfeiltasten und Home/End
-   darin. Das kollidiert nicht mit den Karussell-Pfeiltasten, die auf
-   .selector__stage lauschen.
+   Beschriftung und Groessenzeile kommen aus MOTO_PIZZA_STYLES. Der PREIS
+   kommt nicht von hier: er gehoert zur einzelnen Pizza und wird von
+   initPizzaSelector in das <span id="<prefix>Preis"> geschrieben, sobald das
+   Karussell eine Sorte zeigt. Deshalb laeuft diese Funktion VOR den
+   Karussells — sie legt das Element an, das die anderen dann fuellen.
    ---------------------------------------------------------------------- */
-function initPizzaStyles(karussells) {
+function initPizzaStyles() {
   if (typeof MOTO_PIZZA_STYLES === "undefined") return;
 
   document.querySelectorAll("[data-style]").forEach((box) => {
     const style = MOTO_PIZZA_STYLES.find((st) => st.id === box.dataset.style);
-    if (!style || !style.forms) return;
-    const karussell = karussells && karussells[box.dataset.style];
+    if (!style) return;
 
-    box.innerHTML = style.forms
-      .map(
-        (form, i) => `
-      <button type="button" role="radio" aria-checked="${i === 0}" tabindex="${i === 0 ? 0 : -1}"
-              class="selector__style${i === 0 ? " is-active" : ""}" data-variante="${escapeHtml(form.variant)}">
-        <span class="selector__style-name">${escapeHtml(form.label)}</span>
-        <span class="selector__style-note">${escapeHtml(form.note)}</span>
-        <span class="selector__style-price">${escapeHtml(form.price)}&nbsp;€</span>
-      </button>`
-      )
-      .join("");
-    box.setAttribute("role", "radiogroup");
-    box.setAttribute("aria-label", "Verkaufsform wählen");
+    /* Die id der Preiszeile folgt derselben Namensregel wie der Rest des
+       Panels (selPreis / nyPreis), damit initPizzaSelector sie ueber sein
+       cfg.prefix findet, ohne dass hier eine zweite Liste gepflegt wird. */
+    const preisId = box.id.replace(/StyleBox$/, "") + "Preis";
 
-    const knoepfe = [...box.children];
-
-    function waehle(idx, fokus) {
-      knoepfe.forEach((btn, i) => {
-        const an = i === idx;
-        btn.classList.toggle("is-active", an);
-        btn.setAttribute("aria-checked", String(an));
-        btn.tabIndex = an ? 0 : -1;
-      });
-      if (karussell) karussell.setVariante(knoepfe[idx].dataset.variante);
-      if (fokus) knoepfe[idx].focus();
-    }
-
-    knoepfe.forEach((btn, i) => {
-      /* Sobald jemand den Knopf ansteuert, wird seine Bildstrecke geholt —
-         auf dem Touchscreen beim Aufsetzen des Fingers, mit Maus schon beim
-         Ueberfahren. Das ueberbrueckt die Zeit bis zum Klick und kostet
-         nichts bei jemandem, der nie umschaltet. */
-      const anstossen = () => { if (karussell) karussell.vorladen(btn.dataset.variante); };
-      btn.addEventListener("pointerenter", anstossen);
-      btn.addEventListener("pointerdown", anstossen);
-      btn.addEventListener("focus", anstossen);
-
-      btn.addEventListener("click", () => waehle(i, false));
-      btn.addEventListener("keydown", (e) => {
-        const letzter = knoepfe.length - 1;
-        let ziel = null;
-        if (e.key === "ArrowRight" || e.key === "ArrowDown") ziel = i === letzter ? 0 : i + 1;
-        if (e.key === "ArrowLeft" || e.key === "ArrowUp") ziel = i === 0 ? letzter : i - 1;
-        if (e.key === "Home") ziel = 0;
-        if (e.key === "End") ziel = letzter;
-        if (ziel === null) return;
-        e.preventDefault();
-        waehle(ziel, true);
-      });
-    });
-
-    waehle(0, false); // Standard: die erste Form, also die ganze Pizza
+    box.innerHTML = `
+      <div class="selector__style selector__style--solo is-active">
+        <span class="selector__style-name">${escapeHtml(style.label)}</span>
+        <span class="selector__style-note">${escapeHtml(style.note)}</span>
+        <span class="selector__style-price" id="${escapeHtml(preisId)}"></span>
+      </div>`;
   });
 }
 
 /* ---------- Infinite gallery strip ----------------------------------------
-   Finished campaign photographs, not the cut-out product shots the menu
-   uses: each frame already carries its own pizza, setting and MOTO
-   branding, so the strip is driven by this list rather than by MOTO_MENU.
-   `focus` becomes the CSS object-position — the default centre crop would
-   push the brand element (the car, the shopfront sign) out of a landscape
-   frame, so those two are anchored to the side that carries it. */
+   Fertige Kampagnenfotos, nicht die freigestellten Produktbilder der
+   Speisekarte: jedes Motiv bringt seine eigene Pizza, seinen Schauplatz und
+   seine MOTO-Markierung schon mit, deshalb speist sich der Streifen aus
+   dieser Liste und nicht aus MOTO_MENU.
+
+   Seit dem 19.12.2026 sind es dreizehn Motive (vorher sechs): neun Berliner
+   Schauplätze, dann das Restaurant innen und die Außenfassade. Die Reihen-
+   folge hier ist die Reihenfolge im Streifen.
+
+   Alle dreizehn Quellen sind 1536 × 1024, also exakt 3:2 — genau das Format
+   der Kachel (420 × 280). `object-fit: cover` schneidet deshalb bei KEINEM
+   Bild etwas ab, und `focus` steht folgerichtig überall auf der Mitte. Es
+   bleibt trotzdem erhalten: käme je ein Motiv in einem anderen Format dazu,
+   ist der Hebel da, ohne dass das Markup angefasst werden muss.
+
+   Ausgeliefert werden sie als JPEG 1200 × 800 (q92, ohne Farbunterabtastung,
+   progressiv) — dieselbe Größe und dieselbe Dateigrößenordnung wie die
+   früheren sechs. Das sind 2,9 Bildpunkte je dargestelltem CSS-Pixel, also
+   mehr als Retina braucht; aus 31,7 MB PNG werden so 4,9 MB.
+   ------------------------------------------------------------------------ */
 const MOTO_GALLERY = [
-  { file: "lifestyle-01", alt: "MOTO PIZZA am Fensterplatz mit Blick auf das Kottbusser Tor", focus: "50% 50%" },
-  { file: "lifestyle-02", alt: "MOTO PIZZA auf einer Dachbrüstung vor der Berliner Skyline im Sonnenuntergang", focus: "50% 55%" },
-  { file: "lifestyle-03", alt: "MOTO PIZZA an der Spree vor der Oberbaumbrücke", focus: "50% 55%" },
-  { file: "lifestyle-04", alt: "MOTO PIZZA auf einem Holztisch am Skatepark", focus: "50% 55%" },
-  { file: "lifestyle-05", alt: "MOTO PIZZA im pinken Karton vor dem Neonschild des Stores", focus: "50% 45%" },
-  { file: "lifestyle-06", alt: "MOTO PIZZA im pinken Karton vor dem Brandenburger Tor mit dem MOTO Lieferwagen", focus: "50% 50%" },
+  { file: "gallery-01", alt: "MOTO PIZZA vor dem Brandenburger Tor, daneben der pinke MOTO Lieferwagen", focus: "50% 50%" },
+  { file: "gallery-02", alt: "MOTO PIZZA am Alexanderplatz mit dem Fernsehturm im Hintergrund", focus: "50% 50%" },
+  { file: "gallery-03", alt: "MOTO PIZZA in den Hackeschen Höfen, daneben ein Stapel bunter MOTO Kartons", focus: "50% 50%" },
+  { file: "gallery-04", alt: "MOTO PIZZA an der Spree vor dem Berliner Dom, daneben der MOTO Lieferwagen", focus: "50% 50%" },
+  { file: "gallery-05", alt: "MOTO PIZZA im gelben Karton auf den Stufen am Gendarmenmarkt", focus: "50% 50%" },
+  { file: "gallery-06", alt: "MOTO PIZZA in der Friedrichstraße, daneben der pinke MOTO Lieferwagen", focus: "50% 50%" },
+  { file: "gallery-07", alt: "Picknick mit MOTO PIZZA an der Spree, im Hintergrund Museumsinsel und Fernsehturm", focus: "50% 50%" },
+  { file: "gallery-08", alt: "MOTO PIZZA am Rosenthaler Platz am Abend, daneben der MOTO Lieferwagen", focus: "50% 50%" },
+  { file: "gallery-09", alt: "MOTO PIZZA auf den Stufen der Alten Nationalgalerie", focus: "50% 50%" },
+  { file: "gallery-10", alt: "Sitzbereich im MOTO Store mit der MOTO MAX Wandgrafik und zwei Detroit Style Pizzen", focus: "50% 50%" },
+  { file: "gallery-11", alt: "Thekenbereich im MOTO Store mit Menütafel und gestapelten Pizzakartons", focus: "50% 50%" },
+  { file: "gallery-12", alt: "MOTO PIZZA im gelben Karton vor der beleuchteten MOTO Außenfassade", focus: "50% 50%" },
+  { file: "gallery-13", alt: "MOTO PIZZA im pinken Karton vor der beleuchteten MOTO Außenfassade mit dem Lieferwagen", focus: "50% 50%" },
 ];
 
 function renderGallery() {
@@ -606,24 +538,37 @@ function renderGallery() {
 
   const items = MOTO_GALLERY.map(
     (g) =>
-      `<div class="gallery__item"><img src="assets/images/${g.file}.jpg" alt="${g.alt}" style="object-position:${g.focus}" loading="lazy" /></div>`
+      `<div class="gallery__item"><img src="assets/images/${g.file}.jpg" alt="${escapeHtml(g.alt)}" style="object-position:${g.focus}" loading="lazy" decoding="async" /></div>`
   ).join("");
 
-  // duplicate content once so the CSS -50% loop is seamless
+  /* Der Inhalt steht zweimal da, damit die CSS-Schleife bei -50% wieder am
+     Anfang ist. Entscheidend fuer die Nahtlosigkeit: der Abstand zwischen
+     den Kacheln steckt als margin-right IN der Kachel, nicht als `gap` in
+     der Bahn. Mit `gap` waere die Bahn 2N*Breite + (2N-1)*Abstand breit,
+     die Haelfte davon also um einen halben Abstand zu kurz — die Schleife
+     haette bei jedem Durchlauf einen sichtbaren Versatz. Mit margin-right
+     ist die Bahn 2N*(Breite+Abstand) breit und -50% trifft exakt eine
+     Garnitur. */
   track.innerHTML = items + items;
+
+  /* Die Laufzeit waechst mit der Zahl der Bilder, damit die Geschwindigkeit
+     auf dem Schirm gleich bleibt: mehr Motive heisst laengere Bahn, also
+     muss die Runde laenger dauern. Die Sekunden je Bild stehen im CSS. */
+  track.style.setProperty("--gallery-bilder", String(MOTO_GALLERY.length));
 }
 
-/* ---------- MOTO MENÜS slider ---------------------------------------------
+/* ---------- MOTO DELIVERY DEALS slider ---------------------------------------------
    Dieselbe Mechanik wie zuvor die Deals, weil sie sich bewährt hat: der
    Transport ist CSS scroll-snap. Touch-Swipe, Trackpad, Shift-Wheel,
    Pfeiltasten und die Scrollbar funktionieren dadurch von selbst, die
    Trägheit fühlt sich auf jedem Gerät nativ an, und weil die Karten INNERHALB
    der Bahn scrollen, kann die Seite selbst nie eine Querscrollbar bekommen.
 
-   Ein Unterschied zu den Deals: dort lagen mehrere Karten nebeneinander und
-   die Bahn rastete links ein. Ein Menü ist ein ganzes Werbemotiv und will die
-   Bühne für sich — die Karten rasten deshalb MITTIG ein. Auf dem Desktop
-   steht ein Menü im Fokus, links und rechts schauen die Nachbarn an, damit
+   Ein Unterschied zu den früheren Deal-Karten: dort lagen mehrere Karten
+   nebeneinander und die Bahn rastete links ein. Ein Delivery Deal ist ein
+   ganzes Werbemotiv und will die Bühne für sich — die Karten rasten deshalb
+   MITTIG ein. Auf dem Desktop steht ein Deal im Fokus, links und rechts
+   schauen die Nachbarn an, damit
    ohne Erklärung sichtbar ist, dass es weitergeht.
 
    JS macht nur, was CSS nicht kann: Zähler und Punkte mit der Scrollposition
@@ -632,7 +577,8 @@ function renderGallery() {
 
    Die Sektion startet `hidden` in index.html und wird erst sichtbar, wenn es
    etwas zu zeigen gibt: leert man MOTO_MENUES, verschwindet sie ohne weitere
-   Änderung.
+   Änderung. Zähler und Punkte zählen die Liste, nicht eine feste Zahl — aus
+   vier Einträgen wird 01/04 von selbst.
    ---------------------------------------------------------------------- */
 function initMenues() {
   const section = document.getElementById("menues");
@@ -648,21 +594,23 @@ function initMenues() {
   const scrollBehavior = reducedMotion ? "auto" : "smooth";
   const zwei = (n) => String(n).padStart(2, "0");
 
-  /* Das Bild zeigt nur die Produkte, die Karte trägt die Information — in
-     der Lesereihenfolge Bild, Name, ein Satz, Inhalt, Preis. Der Alternativtext
-     beschreibt, was auf dem Freisteller zu sehen ist, damit Vorlesen und
-     Bildausfall dieselbe Information liefern. */
+  /* Das Motiv trägt Nummer, Namen und Inhalt bereits selbst; die Karte sagt
+     dasselbe noch einmal in Text — in der Lesereihenfolge Bild, Name, ein
+     Satz, Inhalt, Preis. Der Alternativtext nennt den Inhalt, damit Vorlesen
+     und Bildausfall dieselbe Information liefern. `bild` trägt die Endung
+     selbst, weil die Delivery Deals als JPG geliefert wurden und unverändert
+     bleiben sollen; nur der Pfad davor ist fest. */
   track.innerHTML = MOTO_MENUES.map(
     (m) => `
-    <article class="menue-card" aria-roledescription="Menü">
+    <article class="menue-card" aria-roledescription="Delivery Deal">
       <div class="menue-card__media">
-        <img src="assets/images/${escapeHtml(m.bild)}.png"
-             alt="${escapeHtml(m.items.join(", "))} — Menü ${m.nr}, ${escapeHtml(m.name)}"
+        <img src="assets/images/${escapeHtml(m.bild)}"
+             alt="${escapeHtml(m.items.join(", "))} — Delivery Deal ${zwei(m.nr)}, ${escapeHtml(m.name)}"
              width="${m.bw}" height="${m.bh}" loading="lazy" decoding="async" draggable="false" />
       </div>
       <div class="menue-card__body">
         <p class="menue-card__meta">
-          <span class="menue-card__nr">Menü ${zwei(m.nr)}</span>
+          <span class="menue-card__nr">Deal ${zwei(m.nr)}</span>
           <span class="menue-card__stil">${escapeHtml(m.stil)}</span>
         </p>
         <h3 class="menue-card__name">${withMotoMark(m.name)}</h3>
@@ -670,7 +618,9 @@ function initMenues() {
         <ul class="menue-card__items">
           ${m.items.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}
         </ul>
-        <p class="menue-card__price"><span class="menue-card__ab">ab</span> ${escapeHtml(m.price)}&nbsp;€</p>
+        <p class="menue-card__price${m.price ? "" : " menue-card__price--soon"}">${
+          m.price ? `<span class="menue-card__ab">ab</span> ${escapeHtml(m.price)}&nbsp;€` : "Preis folgt"
+        }</p>
       </div>
     </article>`
   ).join("");
@@ -681,7 +631,7 @@ function initMenues() {
 
   dots.innerHTML = MOTO_MENUES.map(
     (m, i) => `<button type="button" role="tab" class="menues__dot" data-idx="${i}"
-                 aria-selected="${i === 0}" aria-label="Menü ${i + 1} von ${MOTO_MENUES.length}: ${escapeHtml(m.name)}"></button>`
+                 aria-selected="${i === 0}" aria-label="Delivery Deal ${i + 1} von ${MOTO_MENUES.length}: ${escapeHtml(m.name)}"></button>`
   ).join("");
   const dotEls = [...dots.children];
   const jetzt = zaehler ? zaehler.querySelector(".menues__count-now") : null;

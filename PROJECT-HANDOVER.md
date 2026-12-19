@@ -1,16 +1,17 @@
 # MOTO PIZZA — Projektübergabe
 
-**Stand:** 03.12.2026 · **Live auf motopizza.de:** `523d332` · Working Tree sauber
+**Stand:** 19.12.2026 · **Live auf motopizza.de:** `PLATZHALTER_COMMIT` · Working Tree sauber
 
-> **Zuerst Abschnitt 18 lesen**, dann 17, 16 und 15. Abschnitt 16 beschreibt den aktuellen, live
-> geprüften Stand der MOTO MENÜS; Abschnitt 15 bleibt für Aufbau, Carousel und die
-> beiden Fallen gültig, ist aber bei den Bildern überholt.
-> Danach Abschnitt 14 — er gilt weiterhin für Netlify, die Karussells und die
-> Stückpizza-Bilder, ist aber bei der Angebotssektion überholt: die dort beschriebenen
-> MOTO DEALS gibt es nicht mehr, an ihrer Stelle stehen die MOTO MENÜS aus Abschnitt 15.
-> Die Abschnitte 1–13 stammen vom 18.08.2026 und bleiben nur als Historie erhalten;
-> die dort genannten Commits und Menü-Beschreibungen sind überholt. Für Karriere-,
-> Franchise- und Airtable-Themen sind sie weiterhin gültig.
+> **Zuerst Abschnitt 19 lesen** — der 19.12.2026 hat mehr verändert als jeder Tag davor:
+> Preise, Verkaufsformen, Getränke, Delivery Deals und die Bildergalerie.
+> Danach 18 (Adresse, Pizzabilder), dann 17, 16 und 15.
+>
+> **Durch Abschnitt 19 überholt sind:** die MOTO MENÜS aus Abschnitt 16 (es gibt sie
+> nicht mehr, an ihrer Stelle stehen vier MOTO DELIVERY DEALS), sämtliche Preisangaben
+> in den Abschnitten 14–18, und alles zu Stückpizzen — die Verkaufsform ist online
+> abgeschafft. Abschnitt 14 gilt weiterhin für Netlify und den Aufbau der Karussells.
+> Die Abschnitte 1–13 stammen vom 18.08.2026 und bleiben nur als Historie erhalten.
+> Für Karriere-, Franchise- und Airtable-Themen sind sie weiterhin gültig.
 
 `README.md` ist veraltet — ignorieren.
 Ergänzend: `AIRTABLE-SETUP.md` (Mitarbeiter-System) und `FRANCHISE-SETUP.md` (Franchise-System).
@@ -949,3 +950,212 @@ geändert — an zwei Stellen, `index.html` (`order__row` Lieferzone) und
 nichts geändert**, dafür gibt es im Projekt ohnehin keine Logik. Die FAQ nennt keine
 konkrete Postleitzahl, sondern verweist auf den Standortbereich — dort war nichts
 anzupassen.
+
+
+---
+
+## 19. AKTUELLER STAND — live geprüft am 19.12.2026
+
+Fünf Änderungen an einem Tag, gemeinsam veröffentlicht. Commit `PLATZHALTER_COMMIT`.
+
+### 19.1 Woher die Preise kommen
+
+Alle Preise dieses Tages stammen aus **einer** Quelle: der Excel-Datei
+`~/Desktop/MOTO/MOTO Onlien  Speisekarte.xlsx` (Schreibweise im Original, mit Tippfehler
+und doppeltem Leerzeichen). Sie liegt **außerhalb** des Projektordners, eine Ebene über
+`moto-pizza-demo`, und ist nicht im Repo.
+
+Sie enthält: Detroit-Preise je Sorte, New-York-Preise je Sorte, die vier Delivery Deals,
+die Getränke und die Desserts. **Keine Stückpizzapreise** — das deckt sich damit, dass
+die Verkaufsform entfallen ist.
+
+Aus der Excel wurden ausschließlich **Preise** übernommen. Ihre Produktbeschreibungen
+weichen stellenweise von denen der Website ab; maßgeblich bleiben die Texte in
+`data/menu.js`.
+
+### 19.2 Stückpizza abgeschafft — die Preiskarte ist kein Schalter mehr
+
+Online gibt es nur noch ganze Pizzen. Was das im Code bedeutet:
+
+| | vorher | jetzt |
+|---|---|---|
+| Preiskästen je Karussell | 2 (Ganze Pizza / Stückpizza) | **1**, mittig unter der Beschreibung |
+| Element | `<button role="radio">` in einer Radiogroup | `<div>`, kein `role`, kein `tabindex` |
+| Bildstrecken je Karussell | 2 (`pizza-` / `slice-`) | **1** (`pizza-` bzw. `pizza-ny-`) |
+| Vorladen der zweiten Strecke | `vorladen()` + `setVariante()` | ersatzlos entfernt |
+
+`initPizzaStyles()` nimmt **keine Karussells mehr entgegen** und läuft jetzt **VOR**
+`initPizzaSelector()`. Das ist kein Zufall: die Funktion legt das `<span id="selPreis">`
+bzw. `nyPreis` an, in das die Karussells beim ersten Aufbau sofort den Preis schreiben.
+Umgekehrte Reihenfolge und der Preis fehlte einen Wimpernschlag lang.
+
+**Die 20 Stückpizza-Bilder (`slice-*.png`, `slice-ny-*.png`) liegen weiterhin in
+`assets/images/` und wurden nicht gelöscht**, werden aber nirgends mehr referenziert.
+
+### 19.3 Preis gehört jetzt zur Pizza, nicht zum Stil
+
+Das ist die strukturelle Änderung des Tages. Früher stand **ein** Preis je Stil in
+`MOTO_PIZZA_STYLES` und galt für alle zehn Sorten (Detroit 18,90 €, New York 22,00 €).
+Jetzt hat **jede Sorte ihren eigenen**, und er unterscheidet sich zwischen den Stilen:
+
+```js
+// in MOTO_MENU, an jeder der zehn Pizzen
+preise: { detroit: "23,90", newyork: "34,90" },
+```
+
+`MOTO_PIZZA_STYLES` trägt nur noch Beschriftung, Größenzeile und `preisFeld`
+(`"detroit"` / `"newyork"`) — welcher der beiden Werte gilt. `initPizzaSelector`
+bekommt `preisFeld` über seine Konfiguration und schreibt den Preis in `updatePanel()`,
+also bei jedem Sortenwechsel.
+
+| Sorte | Detroit | New York |
+|---|---|---|
+| MOTO | 23,90 | 34,90 |
+| Pepperoni King | 22,90 | 33,90 |
+| Beef Lover | 23,90 | 34,90 |
+| Honey Inferno | 23,90 | 34,90 |
+| Big Hog | 23,90 | 34,90 |
+| Lemon Shrimp | 25,90 | 37,90 |
+| Crème de Poulet | 22,90 | 32,90 |
+| Root | 21,90 | 31,90 |
+| PLANT | 20,90 | 30,90 |
+| Frico | 18,90 | 26,90 |
+
+### 19.4 MOTO MENÜS → MOTO DELIVERY DEALS
+
+Die acht Kombi-Menüs sind durch **vier** Delivery Deals ersetzt. Überschrift jetzt
+„MOTO DELIVERY DEALS", Eyebrow „Dein MOTO. · Dein Deal.", Kartenchip „Deal 01" statt
+„Menü 01". Zähler und Punkte zählen die Liste, nicht eine feste Zahl im Markup — aus
+vier Einträgen wird 01/04 von selbst.
+
+| Nr | Name | Inhalt | Preis | Bild |
+|---|---|---|---|---|
+| 01 | Detroit Duo | 1 Pizza, 2 Getränke | 27,90 | `deal-1-detroit-duo.jpg` |
+| 02 | Detroit Sweet Duo | + 1 MO MISU | 32,90 | `deal-2-detroit-sweet-duo.jpg` |
+| 03 | New York Duo | 1 Pizza, 2 Getränke | 38,90 | `deal-3-new-york-duo.jpg` |
+| 04 | New York Sweet Duo | + 1 MO MISU | 43,90 | `deal-4-new-york-sweet-duo.png` |
+
+**Falle:** `bild` trägt die **Dateiendung selbst**, weil die vier Motive nicht alle im
+selben Format kommen — Deal 1–3 sind JPG mit 1181 × 1181, Deal 4 ist PNG mit
+1254 × 1254. Der Renderer hängt kein `.png` mehr an. Alle vier sind quadratisch, also
+bleibt die Kartenhöhe gleich.
+
+Deal 04 wurde am selben Tag noch einmal getauscht: das erste Motiv zeigte **zwei**
+MO MISU, der Deal enthält aber nur **eins**. Das ersetzte Bild liegt unter
+`MOTO-Originalbilder/DELIVERY DEALS 1181x1181 PX/ERSETZT …`.
+
+**Die acht alten `menue-*.png` (19 MB) wurden nicht gelöscht**, werden aber nirgends
+mehr referenziert.
+
+### 19.5 Getränke: 8 → 13
+
+Fünf Einwegflaschen zu 0,5 l vorangestellt, der bisherige Bestand unverändert dahinter.
+Alle acht alten Einträge sind **byte-identisch** geblieben (maschinell verglichen).
+
+| Reihenfolge | Produkt | Preis |
+|---|---|---|
+| 01 | Coca-Cola · Original Taste · 0,5 l | 2,50 |
+| 02 | Coca-Cola · Light · 0,5 l | **Preis folgt** |
+| 03 | Coca-Cola · Zero Sugar · 0,5 l | 2,50 |
+| 04 | Fanta · Orange · 0,5 l | 2,50 |
+| 05 | Mezzo Mix · Cola + Orange · 0,5 l | 2,50 |
+| 06–08 | Red Bull (3 Sorten) | 3,90 |
+| 09–12 | San Pellegrino (4 Sorten) | 3,90 |
+| 13 | S.Pellegrino Sprudel | 5,00 |
+
+**Coca-Cola Light hat bewusst keinen Preis.** Die Excel führt Coca Cola, Cola Zero,
+Fanta, Sprite und Mezzo Mix — Light kommt dort nicht vor. `price: ""` rendert
+„Preis folgt"; das ist besser, als den Preis einer anderen Sorte zu übernehmen.
+Sobald der Preis vorliegt: nur `price` in `data/menu.js` setzen, sonst nichts.
+
+**Sprite steht in der Excel, ist aber nicht angelegt** — es gibt kein Produktbild.
+
+Die Füllmenge steht in der `tag`-Zeile (`"Original Taste · 0,5 l"`), weil sie auf jeder
+der fünf Flaschen **aufgedruckt** ist. Bei den bisherigen Getränken bleibt der `tag`
+wie er war, weil für sie keine Menge belegt ist.
+
+**Allergene und Zusatzstoffe bleiben leer und `allergensPending: true`** — wie bei allen
+Getränken. Die Legende auf `allergene.html` kennt nur 2 / 3 / 5 (konserviert,
+Antioxidationsmittel, geschwärzt). Für **Farbstoff, Coffein und Süßungsmittel**, bei
+Cola, Light und Zero rechtlich relevant, gibt es dort keinen Code. Das braucht die
+Herstellerdeklaration und eine erweiterte Legende — **offener Punkt**.
+
+**Freistellen der Flaschen:** die Quellen hatten reinweiße Hintergründe. Verfahren:
+„weiß" = `min(R,G,B) ≥ 248` und `Sättigung ≤ 8`, davon nur die **vom Bildrand
+zusammenhängende** Fläche. Weiße Flächen *innerhalb* der Flasche (Schriftzug, die
+„0,5L"-Prägung, das helle Light-Etikett) sind nicht randverbunden und bleiben dadurch
+erhalten. Danach weiche Kante in einem 1-Pixel-Band, Weißschleier herausgerechnet,
+Splitter unter 60 px entfernt, auf die Silhouette zugeschnitten.
+
+Das Verfahren wurde **gegen eine mitgelieferte Freistellung validiert**: `Coca Cola 0,5
+Kopie.png` war dasselbe Foto wie `Coca Cola 0,5.png`, nur mit Alphakanal. Das eigene
+Ergebnis traf die Vorlage auf **1 Pixel** der Bounding-Box genau, mittlere
+Alpha-Abweichung 0,6 von 255. Für Coca-Cola wurde trotzdem die gelieferte Fassung
+übernommen.
+
+### 19.6 Bildergalerie: 6 → 13 Motive
+
+Neun Berliner Schauplätze, dann Restaurant innen (2) und Außenfassade (2). Dateien
+`gallery-01.jpg` … `gallery-13.jpg`.
+
+**Kein Beschnitt:** alle dreizehn Quellen sind 1536 × 1024, also exakt 3:2 — genau das
+Format der Kachel (420 × 280). `object-fit: cover` schneidet bei keinem etwas ab,
+`focus` steht folgerichtig überall auf `50% 50%`. Bei den alten sechs war das anders:
+zwei waren 4:3 und verloren oben und unten je rund 11 %.
+
+**Ausgeliefert als JPEG 1200 × 800, q92, ohne Farbunterabtastung, progressiv.** Das sind
+2,9 Bildpunkte je dargestelltem CSS-Pixel, also mehr als Retina braucht. Aus 31,7 MB PNG
+werden 4,9 MB; PSNR 38,2–42,1 dB.
+
+**Behobener Altfehler — die Schleife war nie nahtlos.** Der Abstand steckte als `gap` in
+der Bahn. Bei doppelt gesetztem Inhalt ist die Bahn dann `2N × Breite + (2N−1) × Abstand`
+breit, die `-50 %` der Animation landen also um einen **halben Abstand** daneben: 9 px
+Versatz bei jedem Durchlauf. Jetzt steckt der Abstand als `margin-right` **in der
+Kachel**; die Bahn ist `2N × (Breite + Abstand)` breit und `-50 %` trifft exakt eine
+Garnitur. Optisch identisch, rechnerisch sauber. **Nicht auf `gap` zurückbauen.**
+
+**Geschwindigkeit bleibt konstant, obwohl die Bahn länger wurde.** Die Laufzeit ist nicht
+mehr fest, sondern `--gallery-bilder × --gallery-pro-bild` (6,6667 s je Bild — das Tempo
+der früheren 40 s bei sechs Bildern). `js/main.js` setzt `--gallery-bilder` aus
+`MOTO_GALLERY.length`. Gemessen: 65,7 px/s ab Tablet, 47,4 px/s bei 390 px — beides
+identisch mit vorher.
+
+**Die sechs alten `lifestyle-*.jpg` (2,3 MB) wurden nicht gelöscht**, werden aber
+nirgends mehr referenziert.
+
+### 19.7 Originalbilder — alle außerhalb des Projektordners
+
+Unter `~/Desktop/MOTO/MOTO-Originalbilder/` kamen hinzu:
+
+| Ordner | Inhalt |
+|---|---|
+| `DELIVERY DEALS 1181x1181 PX` | 4 Deal-Motive + das ersetzte Deal-04-Bild + die 1254-px-Fassung |
+| `GETRAENKE Coca-Cola 1024 PX` | 6 Quelldateien der fünf Getränke |
+| `GALERIE Berlin 1536x1024 PX` | 13 PNG-Quellen der Galerie |
+
+**Nichts davon gehört unter `assets/`** — alles dort ist öffentlich abrufbar.
+
+### 19.8 Verwaiste Bilddateien im Repo
+
+Drei Gruppen werden nicht mehr referenziert, liegen aber weiter im Repo und werden
+öffentlich mit ausgeliefert. **Löschen wurde angeboten, ist aber nicht beauftragt:**
+
+| Gruppe | Dateien | Größe |
+|---|---|---|
+| alte Menübilder | `menue-1-…` bis `menue-8-….png` | 19 MB |
+| ungenutzte MO MISU | `snack-misu-oreo/-lotus/-pistazie/-saltedcaramel/-dubai.png` | 2,9 MB |
+| alte Galeriebilder | `lifestyle-01…06.jpg` | 2,3 MB |
+| Stückpizzabilder | `slice-*.png`, `slice-ny-*.png` (20 Dateien) | ~34 MB |
+
+### 19.9 Offene Punkte
+
+1. **Coca-Cola Light** hat keinen Preis (siehe 19.5).
+2. **Sprite** steht in der Excel, fehlt als Produkt — es braucht ein Flaschenbild.
+3. **Zusatzstoffe der Cola-Produkte** (Farbstoff, Coffein, Süßungsmittel) sind nicht
+   deklariert, die Legende kennt keine Codes dafür.
+4. **Markenfarben:** die Seite nutzt `--pink: #ec1e8d` und `--blue: #16a3e6`. Als
+   offizielle Werte wurden `#FA0381` und `#0181F0` genannt. Nichts geändert, weil das
+   globale Design-Tokens der ganzen Website sind.
+5. **„ab" auf den Dealkarten:** die Karten zeigen „ab 27,90 €". Die Excel nennt je Deal
+   genau eine Zahl. Ob „ab" bleibt, ist nicht entschieden.
+6. **Verwaiste Bilddateien** (19.8), zusammen rund 58 MB.

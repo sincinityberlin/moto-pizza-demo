@@ -1059,11 +1059,11 @@ body {
   padding: 0 var(--pad);
   color: var(--white);
 }
-/* the forms of one style, side by side and centred. They share the width
-   evenly and stay equal in height because the row stretches them, so the two
-   read as one pair rather than as two unrelated cards. Below roughly 430px of
-   room the pair no longer fits without squeezing the lines, and wrap puts
-   them under each other instead of letting the text break badly. */
+/* Seit dem 19.12.2026 steht hier genau eine Karte: online gibt es nur noch
+   ganze Pizzen, also ist nichts mehr zu waehlen. Die Zeile bleibt trotzdem
+   ein zentrierter Flex-Container — damit sitzt die einzelne Karte von selbst
+   mittig unter der Beschreibung, und es entsteht keine leere Flaeche, wo
+   frueher die zweite Karte stand. */
 .selector__styles-options {
   display: flex; justify-content: center; flex-wrap: wrap;
   gap: clamp(10px, 1.4vw, 14px);
@@ -1089,6 +1089,21 @@ body {
   flex: 1 1 205px;
   max-width: 300px;
   cursor: pointer;
+}
+
+/* Die einzelne Karte: sie soll ihre natuerliche Breite behalten statt sich
+   ueber die ganze Zeile zu strecken, und sie ist kein Bedienelement mehr —
+   kein Zeiger, kein Hover-Wechsel, nichts, was eine Wahl verspricht, die es
+   nicht gibt. Aussehen und Farben bleiben exakt die der frueher gewaehlten
+   Karte, weil sie dieselbe Klasse is-active traegt. */
+.selector__style--solo {
+  flex: 0 1 auto;
+  min-width: min(260px, 100%);
+  cursor: default;
+}
+.selector__style--solo:hover {
+  background: var(--white);
+  border-color: var(--white);
 }
 .selector__style:hover { background: rgba(255, 255, 255, 0.16); border-color: var(--white); }
 .selector__style:focus-visible { outline: 2px solid var(--white); outline-offset: 4px; }
@@ -1118,10 +1133,13 @@ body {
   font-family: var(--font-display);
   font-size: clamp(1.15rem, 1.9vw, 1.5rem);
   line-height: 1.1;
-  /* auto, not a fixed gap: if one note wraps to two lines the prices would
-     otherwise sit at different heights and the pair would look crooked */
   margin-top: auto;
   padding-top: 6px;
+  /* Der Preis wechselt mit jeder Pizza. Ohne feste Mindesthoehe waere die
+     Karte in dem Wimpernschlag, in dem die Zeile leer ist, flacher — die
+     Karte wuerde bei jedem Weiterblaettern minimal zucken. */
+  min-height: 1.1em;
+  font-variant-numeric: tabular-nums;
 }
 /* MOTO blue, fixed — not the section's own tone: the price is the one figure
    on the card that has to stay the same colour while the carousel alternates
@@ -1190,16 +1208,16 @@ body {
 }
 
 /* ==========================================================================
-   MOTO MENÜS
+   MOTO DELIVERY DEALS
    Steht zwischen zwei weissen Sektionen (Speisekarte oben, Dessert unten)
    und braucht deshalb einen eigenen Grund, um als eigener Block zu lesen.
    Dieser Grund ist derselbe hauchdünne Hauch MOTO-Blau über Weiss wie zuvor
    bei den Deals — ein Ton einer Farbe, die die Marke schon besitzt, keine
    vierte Farbe. Alles darüber ist Pink, Blau und Weiss.
 
-   Die acht Aktionsmotive sind der Star. Alles hier ordnet sich ihnen unter:
-   der Rahmen ist ein schlichtes weisses Blatt, die Bildunterschrift eine
-   einzige Zeile, die Dekoration bleibt hinter den Karten.
+   Die vier Aktionsmotive sind der Star. Alles hier ordnet sich ihnen unter:
+   der Rahmen ist ein schlichtes weisses Blatt, der Text darunter knapp, die
+   Dekoration bleibt hinter den Karten.
    ========================================================================== */
 .menues {
   position: relative;
@@ -1296,8 +1314,8 @@ body {
    selbst kann deshalb nie eine Querscrollbar bekommen, wie schmal der
    Viewport auch wird.
 
-   Anders als bei den Deals rasten die Karten MITTIG ein: ein Menü ist ein
-   ganzes Werbemotiv und bekommt die Bühne für sich. Das seitliche Polster
+   Die Karten rasten MITTIG ein: ein Deal ist ein ganzes Werbemotiv und
+   bekommt die Bühne für sich. Das seitliche Polster
    ist deshalb genau so breit, dass auch die erste und die letzte Karte in
    die Mitte fahren können — ohne dieses Polster bliebe die erste Karte links
    kleben und der Fokus wäre gelogen. */
@@ -1325,10 +1343,10 @@ body {
 .menues__track.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .menues__track:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
 
-/* Ein Menü im Fokus, der Nachbar schaut an. Auf dem Telefon reicht der
+/* Ein Deal im Fokus, der Nachbar schaut an. Auf dem Telefon reicht der
    Anschnitt, um den Swipe erklärungsfrei anzubieten; ab Tablet wird die
-   Karte breiter, damit die Preise und Produktzeilen im Motiv lesbar bleiben,
-   ohne dass sie die Bühne verliert. */
+   Karte breiter, damit Dealname und Produkte im Motiv lesbar bleiben, ohne
+   dass sie die Bühne verliert. */
 @media (min-width: 620px)  { .menues__track { --karte: min(58vw, 470px); } }
 @media (min-width: 900px)  { .menues__track { --karte: min(56vw, 560px); } }
 @media (min-width: 1180px) { .menues__track { --karte: min(48vw, 680px); } }
@@ -1345,17 +1363,20 @@ body {
   transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), opacity 0.45s var(--ease);
 }
 /* die Fokuskarte tritt einen Schritt vor — leicht genug, dass beim Wechsel
-   nichts springt, deutlich genug, dass klar ist, welches Menü gemeint ist */
+   nichts springt, deutlich genug, dass klar ist, welcher Deal gemeint ist */
 @media (min-width: 900px) {
   .menue-card { transform: scale(0.94); opacity: 0.72; }
   .menue-card.is-active { transform: scale(1); opacity: 1; box-shadow: 0 30px 60px -30px rgba(20, 17, 22, 0.5); }
   .menues__track.is-dragging .menue-card { transition: none; }
 }
 
-/* Das Bild ist ein Produktfreisteller auf Weiss und darf NIE beschnitten
-   werden: die Breite gibt die Karte vor, die Höhe folgt dem Seitenverhältnis
-   des Bildes. Damit ist jede Pizza, jede Dose und jede MO-MISU-Box vollständig
-   sichtbar und nichts verzerrt. Alle acht sind 3:2. */
+/* Das Bild ist das fertige Aktionsmotiv und darf NIE beschnitten werden:
+   die Breite gibt die Karte vor, die Höhe folgt dem Seitenverhältnis des
+   Bildes. Damit bleiben Pizza, Flaschen, MO-MISU-Boxen UND der eingebaute
+   Text (Dealnummer, Dealname, Logo, Adresse) vollständig sichtbar und nichts
+   verzerrt. Die vier Delivery Deals sind quadratisch (1181 × 1181); weil die
+   Höhe hier aus der Breite folgt, ist das Seitenverhältnis frei und ein
+   späterer Austausch braucht keine CSS-Änderung. */
 .menue-card__media {
   background: var(--white);
   display: block;
@@ -1368,7 +1389,7 @@ body {
   user-select: none;
 }
 
-/* Die Karte trägt die Information, weil das Bild es nicht mehr tut —
+/* Die Karte trägt die Information in Text, parallel zum Motiv —
    in der Lesereihenfolge Name, ein Satz, Inhalt, Preis. Der Preis sitzt
    unten und wird über margin-top:auto auf allen Karten auf dieselbe
    Grundlinie gesetzt, wie lang der Inhalt darüber auch wird. */
@@ -1436,6 +1457,15 @@ body {
   color: var(--pink);
   white-space: nowrap;
 }
+/* Solange ein Preis fehlt, steht dort "Preis folgt" statt einer erfundenen
+   Zahl — dieselbe Lösung und dieselbe Zurückhaltung wie im Snack-Grid, damit
+   die grosse pinke Preiszeile nicht leer schreit. */
+.menue-card__price.menue-card__price--soon {
+  color: rgba(20, 17, 22, 0.45);
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+}
 .menue-card__ab {
   font-size: 0.5em;
   letter-spacing: 0.1em;
@@ -1469,7 +1499,7 @@ body {
 @media (max-width: 767px) { .menues__arrow { display: none; } }
 
 /* Zähler und Punkte teilen sich eine Zeile: die Zahl sagt genau, wo man
-   steht, die Punkte machen jedes Menü direkt anspringbar. */
+   steht, die Punkte machen jeden Deal direkt anspringbar. */
 .menues__nav {
   display: flex; align-items: center; justify-content: center;
   gap: clamp(14px, 2vw, 22px);
@@ -2255,25 +2285,40 @@ body {
    GALLERY STRIP
    ========================================================================== */
 .gallery { background: var(--cream-dim); padding: 4px 0 110px; overflow: hidden; }
-.gallery__track { display: flex; width: max-content; gap: 18px; animation: galleryScroll 40s linear infinite; }
+/* Der Abstand zwischen den Kacheln steckt als margin-right IN der Kachel,
+   nicht als `gap` in der Bahn. Das ist optisch dasselbe, macht die Schleife
+   aber exakt: mit `gap` ist die doppelt gesetzte Bahn 2N*Breite +
+   (2N-1)*Abstand breit, die -50% der Animation landen also um einen halben
+   Abstand daneben und der Streifen versetzt sich bei jedem Durchlauf. Mit
+   margin-right ist sie 2N*(Breite+Abstand) breit und -50% trifft genau eine
+   Garnitur.
+
+   Die Laufzeit ist nicht mehr fest, sondern Zahl der Bilder mal Sekunden je
+   Bild. So bleibt die Geschwindigkeit auf dem Schirm dieselbe, egal wie
+   viele Motive die Galerie hat — 6,6667 s je Bild sind genau das Tempo der
+   frueheren 40 s bei sechs Bildern. js/main.js setzt --gallery-bilder. */
+.gallery__track {
+  display: flex;
+  width: max-content;
+  --gallery-bilder: 6;
+  --gallery-pro-bild: 6.6667s;
+  animation: galleryScroll calc(var(--gallery-bilder) * var(--gallery-pro-bild)) linear infinite;
+}
 .gallery:hover .gallery__track { animation-play-state: paused; }
-/* landscape 3:2 cards, was 260x320 portrait: the campaign photographs are
-   1536x1024 (four) and 1448x1086 (two), so a portrait frame would have
-   cover-cropped roughly 46% of their width — exactly where the MOTO car,
-   the pink box and the shopfront sign sit. At 3:2 the four wide frames fit
-   with no crop at all and the two 4:3 ones lose ~11% top and bottom, where
-   nothing brand-relevant is. No white card and no padding any more: each
-   photo already brings its own background and fills the frame edge to edge.
-   object-position is set per image inline by renderGallery(). */
-.gallery__item { width: 420px; height: 280px; border-radius: 18px; overflow: hidden; flex: none; box-shadow: 0 4px 20px -8px rgba(20, 17, 22, 0.15); }
+/* Kacheln im Querformat 3:2. Seit dem 19.12.2026 sind alle dreizehn Motive
+   1536 x 1024 und damit selbst exakt 3:2 — `object-fit: cover` schneidet
+   folglich bei keinem einzigen etwas ab, weder oben noch an den Seiten.
+   Keine weisse Karte, kein Innenabstand: jedes Foto bringt seinen eigenen
+   Hintergrund mit und fuellt den Rahmen von Kante zu Kante.
+   object-position setzt renderGallery() je Bild inline. */
+.gallery__item { width: 420px; height: 280px; margin-right: 18px; border-radius: 18px; overflow: hidden; flex: none; box-shadow: 0 4px 20px -8px rgba(20, 17, 22, 0.15); }
 .gallery__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 @keyframes galleryScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* phones: same 3:2 shape, scaled to the viewport so the motif stays fully
    readable instead of shrinking into a stamp */
 @media (max-width: 640px) {
-  .gallery__track { gap: 12px; }
-  .gallery__item { width: 78vw; max-width: 330px; height: calc(78vw / 1.5); max-height: 220px; border-radius: 14px; }
+  .gallery__item { width: 78vw; max-width: 330px; height: calc(78vw / 1.5); max-height: 220px; margin-right: 12px; border-radius: 14px; }
 }
 
 /* ==========================================================================

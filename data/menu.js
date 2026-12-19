@@ -40,43 +40,45 @@
    ========================================================================== */
 
 /* ==========================================================================
-   PIZZA STYLES — single source of truth for the price boxes
-   Every one of the ten pizzas is available in both styles, so the price sits
-   here and not on the individual pizza. Each carousel shows the entry that
-   matches it (data-style in index.html); edit a price or a line in this list
-   and the boxes follow, with no change in js/main.js or css/style.css.
+   PIZZA STYLES — die Kopfzeile ueber dem Preis
+   Seit 19.12.2026 werden online ausschliesslich GANZE Pizzen verkauft. Die
+   fruehere Wahl zwischen ganzer Pizza und Stueckpizza ist damit entfallen:
+   es gibt nur noch eine Verkaufsform, also ist der Kasten darunter kein
+   Umschalter mehr, sondern die Preisangabe zur gezeigten Pizza.
 
-   Each style is sold in two forms — a whole pizza and a single slice — and
-   `forms` lists them in the order they appear. A form carries its label, the
-   line underneath, its price, and `variant`: the picture set the carousel
-   shows while this form is chosen ("whole" or "slice"). Picking a form only
-   swaps pictures and price — it is not an order or a basket.
+   Hier stehen deshalb nur noch Beschriftung und Groessenzeile je Stil. Der
+   PREIS steht nicht mehr hier, sondern an der einzelnen Pizza in MOTO_MENU
+   unter `preise` — jede Sorte hat ihren eigenen, und er unterscheidet sich
+   zwischen Detroit und New York. `preisFeld` sagt, welcher der beiden gilt.
 
-   The slice costs 5,90 in both styles, but each form carries its own price
-   so one can change without touching the other.
+   Welcher Eintrag zu welchem Karussell gehoert, entscheidet data-style im
+   Markup (index.html). Eine Zeile hier aendern und der Kasten folgt, ohne
+   Aenderung in js/main.js oder css/style.css.
+
+   Die Auswahl zwischen Detroit Style und New York Style bleibt davon
+   unberuehrt: das sind zwei eigene Karussells, keine Verkaufsformen.
    ========================================================================== */
 const MOTO_PIZZA_STYLES = [
   {
     id: "detroit",
     name: "Detroit Style",
-    forms: [
-      { variant: "whole", label: "Ganze Pizza", note: "Detroit Style · 25 × 25 cm", price: "18,90" },
-      { variant: "slice", label: "Stückpizza", note: "Detroit Style · 1 Stück", price: "5,90" },
-    ],
+    label: "Ganze Pizza",
+    note: "Detroit Style · 25 × 25 cm",
+    preisFeld: "detroit",
   },
   {
     id: "newyork",
     name: "New York Style",
-    forms: [
-      { variant: "whole", label: "Ganze Pizza", note: "New York Style · rund · 45 cm", price: "22,00" },
-      { variant: "slice", label: "Stückpizza", note: "New York Style · 1 Stück", price: "5,90" },
-    ],
+    label: "Ganze Pizza",
+    note: "New York Style · rund · 45 cm",
+    preisFeld: "newyork",
   },
 ];
 
 const MOTO_MENU = [
   {
     id: "moto",
+    preise: { detroit: "23,90", newyork: "34,90" },
     maxPick: true, // flagged as Max' Pick — shown by the selector panel
     name: "MOTO",
     tag: "Der Klassiker",
@@ -89,6 +91,7 @@ const MOTO_MENU = [
   },
   {
     id: "pepperoniking",
+    preise: { detroit: "22,90", newyork: "33,90" },
     name: "Pepperoni King",
     tag: "Für Salami-Fans",
     short: "Für alle, die es deftig mögen: extra viel Pepperoni-Salami auf MOTO-Käse.",
@@ -99,6 +102,7 @@ const MOTO_MENU = [
   },
   {
     id: "beeflover",
+    preise: { detroit: "23,90", newyork: "34,90" },
     // single source of truth for the current top seller: this flag drives
     // both the "Top Seller" label and where Max' Pick jumps to. Move it to
     // another pizza and both follow — nothing else needs changing.
@@ -114,6 +118,7 @@ const MOTO_MENU = [
   },
   {
     id: "honeyinferno",
+    preise: { detroit: "23,90", newyork: "34,90" },
     name: "Honey Inferno",
     tag: "Süß trifft scharf",
     short: "Scharfe Salami und Kabanossi, gekrönt von einem Schuss scharfem Honig.",
@@ -124,6 +129,7 @@ const MOTO_MENU = [
   },
   {
     id: "bighog",
+    preise: { detroit: "23,90", newyork: "34,90" },
     name: "Big Hog",
     tag: "BBQ Deluxe",
     short: "Speck, Kabanossi und eine BBQ-Sauce mit Calamansi-Limette – deftig und rauchig.",
@@ -134,6 +140,7 @@ const MOTO_MENU = [
   },
   {
     id: "lemonshrimp",
+    preise: { detroit: "25,90", newyork: "37,90" },
     name: "Lemon Shrimp",
     tag: "Vom Meer",
     short: "Scharfe Garnelen, Chiliöl und cremige Sauce Hollandaise – MOTO vom Meer.",
@@ -144,6 +151,7 @@ const MOTO_MENU = [
   },
   {
     id: "cremedepoulet",
+    preise: { detroit: "22,90", newyork: "32,90" },
     name: "Crème de Poulet",
     tag: "Cremig & mild",
     short: "Zartes Hähnchen, Crème fraîche und ein Hauch Sriracha – mild und cremig.",
@@ -154,6 +162,7 @@ const MOTO_MENU = [
   },
   {
     id: "root",
+    preise: { detroit: "21,90", newyork: "31,90" },
     name: "Root",
     tag: "Für Pilzfans",
     short: "Waldig & erdig: eine Oyster-Pilzmischung auf cremiger Ricotta-Sauce.",
@@ -164,6 +173,7 @@ const MOTO_MENU = [
   },
   {
     id: "plant",
+    preise: { detroit: "20,90", newyork: "30,90" },
     name: "Plant",
     tag: "Vegetarisch",
     short: "Rucola, eingelegter Kohl und Knoblauchsauce – frisch, vegetarisch, würzig.",
@@ -175,6 +185,7 @@ const MOTO_MENU = [
   },
   {
     id: "frico",
+    preise: { detroit: "18,90", newyork: "26,90" },
     name: "Frico",
     tag: "Simply cheesy",
     short: "Puristisch und ehrlich: nur MOTO-Käsemischung, Parmesan und Tomatensauce.",
@@ -186,107 +197,83 @@ const MOTO_MENU = [
 ];
 
 /* ==========================================================================
-   MOTO MENÜS — die acht Kombi-Menüs
-   Eigene Liste, bewusst getrennt von MOTO_MENU: ein Menü ist eine
+   MOTO DELIVERY DEALS — die vier Kombi-Angebote
+   Eigene Liste, bewusst getrennt von MOTO_MENU: ein Deal ist eine
    Kombination zu eigenem Preis, keine Pizza — die zehn Pizzen bleiben davon
    unberührt.
 
-   Zu jedem Menü gehört ein Produktfreisteller unter `bild` (seit 21.09.2026:
-   nur die Produkte auf Weiss, ohne Text — Pizzen, Dosen und MO-MISU-Boxen in
-   genau der Anzahl, die `items` nennt). `bw`/`bh` sind dessen echte
-   Pixelmasse und stehen als width/height im Markup, damit der Browser den
-   Platz vor dem Laden kennt und nichts springt; alle acht sind 1536 × 1024.
+   Seit 19.12.2026 lösen vier Delivery Deals die acht früheren MOTO MENÜS
+   ab. Zu jedem Deal gehört ein Aktionsmotiv unter `bild` — jedes genau so
+   übernommen, wie es geliefert wurde: nicht beschnitten, nicht skaliert,
+   nicht neu komprimiert. `bild` trägt deshalb die Endung selbst, denn die
+   Dateien kommen nicht alle im selben Format: Deal 1–3 sind JPG mit
+   1181 x 1181, Deal 4 ist seit dem 19.12.2026 ein PNG mit 1254 x 1254
+   (Austausch: das frühere Motiv zeigte zwei MO MISU, der Deal enthält aber
+   nur eins). Alle vier sind quadratisch, also bleibt die Kartenhöhe gleich.
+   Das Motiv trägt
+   Dealnummer, Dealnamen, MOTO-Logo, Adresse und die enthaltenen Produkte
+   bereits selbst; `bw`/`bh` sind seine echten Pixelmaße und stehen als
+   width/height im Markup, damit der Browser den Platz vor dem Laden kennt
+   und nichts springt.
 
-   Weil das Bild nichts mehr beschriftet, trägt die Karte die Information:
-   `name`, `desc` (ein Satz im MOTO-Ton, nichts erfinden, was nicht im Menü
-   ist), `items` (Inhalt, eine Zeile je Eintrag) und `price`.
+   Die Karte wiederholt die Information in Text, damit Vorlesen, Suche und
+   Bildausfall dieselbe Auskunft geben wie das Motiv: `name`, `desc` (ein
+   Satz im MOTO-Ton, nichts erfinden, was nicht im Deal ist), `items`
+   (Inhalt, eine Zeile je Eintrag) und `price`.
 
-   `stil` unterscheidet Detroit (Menü 1–6) von New York (Menü 7–8) und wird
+   `price: ""` ist Absicht, kein Versehen: die Preise der Delivery Deals sind
+   noch nicht festgelegt. Die Karte rendert dann "Preis folgt", statt eine
+   Zahl zu erfinden oder einen alten Menüpreis weiterzuschleppen. Sobald die
+   Preise vorliegen, hier eintragen — sonst ist nichts zu tun.
+
+   `stil` unterscheidet Detroit (Deal 1–2) von New York (Deal 3–4) und wird
    als kleiner Chip ausgegeben, ohne die Sektion zu teilen.
 
    Reihenfolge = Anzeigereihenfolge. Leert man die Liste, rendert die Sektion
    nichts und blendet sich aus, ohne Änderung in index.html oder js/main.js.
+   Der Zähler (01/04) und die Punkte zählen diese Liste, nicht eine feste
+   Zahl im Markup.
    ========================================================================== */
 const MOTO_MENUES = [
   {
     nr: 1,
-    name: "MOTO Solo",
+    name: "Detroit Duo",
     stil: "Detroit Style · 25 × 25 cm",
-    desc: "Dein MOTO Einstieg: eine knusprige Detroit Style Pizza mit einem Drink deiner Wahl.",
-    bild: "menue-1-moto-solo",
-    bw: 1536, bh: 1024,
-    items: ["1× Detroit Pizza 25 × 25 cm", "1× Getränk deiner Wahl"],
-    price: "16,90",
+    desc: "Knusprig im Blech, zweimal Durst gelöscht: eine Detroit Style Pizza und zwei Getränke zu 0,5 l.",
+    bild: "deal-1-detroit-duo.jpg",
+    bw: 1181, bh: 1181,
+    items: ["1× Detroit Style Pizza (25 × 25 cm)", "2× Getränke (0,5 l)"],
+    price: "27,90",
   },
   {
     nr: 2,
-    name: "MOTO Full Tank",
+    name: "Detroit Sweet Duo",
     stil: "Detroit Style · 25 × 25 cm",
-    desc: "Das volle MOTO Erlebnis: Detroit Style Pizza, dein Lieblingsdrink und ein MO MISU zum Abschluss.",
-    bild: "menue-2-moto-full-tank",
-    bw: 1536, bh: 1024,
-    items: ["1× Detroit Pizza 25 × 25 cm", "1× Getränk deiner Wahl", "1× MO MISU"],
-    price: "20,90",
+    desc: "Derselbe Deal mit süßem Schluss: Detroit Style Pizza, zwei Getränke zu 0,5 l und ein MO MISU.",
+    bild: "deal-2-detroit-sweet-duo.jpg",
+    bw: 1181, bh: 1181,
+    items: ["1× Detroit Style Pizza (25 × 25 cm)", "2× Getränke (0,5 l)", "1× MO MISU"],
+    price: "32,90",
   },
   {
     nr: 3,
-    name: "MOTO Double",
-    stil: "Detroit Style · 25 × 25 cm",
-    desc: "Doppelt MOTO: zwei Detroit Style Pizzen und zwei Drinks deiner Wahl. Teilen ist optional.",
-    bild: "menue-3-moto-double",
-    bw: 1536, bh: 1024,
-    items: ["2× Detroit Pizza 25 × 25 cm", "2× Getränke deiner Wahl"],
-    price: "31,90",
+    name: "New York Duo",
+    stil: "New York Style · 45 cm",
+    desc: "Große Scheiben, großer Abend: eine New York Style Pizza mit 45 cm und zwei Getränke zu 0,5 l.",
+    bild: "deal-3-new-york-duo.jpg",
+    bw: 1181, bh: 1181,
+    items: ["1× New York Style Pizza (45 cm)", "2× Getränke (0,5 l)"],
+    price: "38,90",
   },
   {
     nr: 4,
-    name: "MOTO Date Night",
-    stil: "Detroit Style · 25 × 25 cm",
-    desc: "Für zwei, die es sich gut gehen lassen: zwei Detroit Style Pizzen, zwei Drinks und ein MO MISU zum Teilen.",
-    bild: "menue-4-moto-date-night",
-    bw: 1536, bh: 1024,
-    items: ["2× Detroit Pizza 25 × 25 cm", "2× Getränke deiner Wahl", "1× MO MISU"],
-    price: "35,90",
-  },
-  {
-    nr: 5,
-    name: "MOTO Crew",
-    stil: "Detroit Style · 25 × 25 cm",
-    desc: "Für die ganze Crew: drei Detroit Style Pizzen, drei Drinks und zwei MO MISU. Reicht für alle, die mitfahren.",
-    bild: "menue-5-moto-crew",
-    bw: 1536, bh: 1024,
-    items: ["3× Detroit Pizza 25 × 25 cm", "3× Getränke deiner Wahl", "2× MO MISU"],
-    price: "49,90",
-  },
-  {
-    nr: 6,
-    name: "MOTO Family",
-    stil: "Detroit Style · 25 × 25 cm",
-    desc: "Das große Paket: vier Detroit Style Pizzen, vier Drinks und zwei MO MISU. Alle satt, alle happy.",
-    bild: "menue-6-moto-family",
-    bw: 1536, bh: 1024,
-    items: ["4× Detroit Pizza 25 × 25 cm", "4× Getränke deiner Wahl", "2× MO MISU"],
-    price: "64,90",
-  },
-  {
-    nr: 7,
-    name: "NY Solo",
+    name: "New York Sweet Duo",
     stil: "New York Style · 45 cm",
-    desc: "Bigger Pizza, bigger Moments: eine New York Style Pizza mit 45 cm und ein Drink deiner Wahl.",
-    bild: "menue-7-ny-solo",
-    bw: 1536, bh: 1024,
-    items: ["1× New York Style Pizza 45 cm", "1× Getränk deiner Wahl"],
-    price: "19,90",
-  },
-  {
-    nr: 8,
-    name: "NY Full Tank",
-    stil: "New York Style · 45 cm",
-    desc: "Volltanken auf New Yorker Art: zwei Pizzen mit 45 cm, zwei Drinks und ein MO MISU zum Abschluss.",
-    bild: "menue-8-ny-full-tank",
-    bw: 1536, bh: 1024,
-    items: ["2× New York Style Pizza 45 cm", "2× Getränke deiner Wahl", "1× MO MISU"],
-    price: "24,90",
+    desc: "Der volle Lauf: eine New York Style Pizza mit 45 cm, zwei Getränke zu 0,5 l und ein MO MISU.",
+    bild: "deal-4-new-york-sweet-duo.png",
+    bw: 1254, bh: 1254,
+    items: ["1× New York Style Pizza (45 cm)", "2× Getränke (0,5 l)", "1× MO MISU"],
+    price: "43,90",
   },
 ];
 /* id matches assets/images/snack-<id>.png. price: "" rendert in
@@ -360,9 +347,93 @@ const MOTO_SNACKS = [
   },
 ];
 
-/* id matches assets/images/drink-<id>.png. Reihenfolge folgt der Speisekarte:
-   Red Bull (3 Sorten) → San Pellegrino Aromen (4) → S.Pellegrino Sprudel. */
+/* id matches assets/images/drink-<id>.png.
+
+   Reihenfolge seit 19.12.2026: die fünf neuen Einwegflaschen zuerst, die
+   drei Coca-Cola-Sorten voran, dann Fanta und Mezzo Mix — danach unverändert
+   der bisherige Bestand: Red Bull (3 Sorten) → San Pellegrino Aromen (4) →
+   S.Pellegrino Sprudel. An den bestehenden Einträgen wurde nichts geändert.
+
+   `tag` trägt bei den Flaschen zusätzlich die Füllmenge. Die 0,5 l stehen
+   auf jeder der fünf Flaschen aufgedruckt und sind damit am Produkt belegt —
+   nicht aus dem Namen geschlossen. Bei den bisherigen Getränken bleibt der
+   tag so, wie er war, weil für sie keine Menge belegt ist.
+
+   Preise: aus der Excel-Preisliste „MOTO Onlien  Speisekarte" (Stand
+   19.12.2026) — Coca Cola, Cola Zero, Fanta und Mezzo Mix je 2,50 €. Nur
+   Coca-Cola Light fehlt dort; dieser Eintrag behält `price: ""`, was
+   renderProductGrid als "Preis folgt" ausgibt, statt eine Zahl zu erfinden.
+   Die Excel führt zusätzlich Sprite, wofür es weder Bild noch Produkt auf
+   der Seite gibt — deshalb hier bewusst nicht angelegt.
+
+   `deposit: "0,25"` für alle fünf — Einwegpfand pro Flasche.
+
+   Allergene und Zusatzstoffe bleiben leer und `allergensPending: true`, wie
+   bei allen Getränken: die gedruckte Karte führt für Getränke keine Codes,
+   und die Legende auf allergene.html kennt nur 2 / 3 / 5 (konserviert,
+   Antioxidationsmittel, geschwärzt). Farbstoff, Coffein und Süßungsmittel
+   haben dort keinen Code. Nichts wird aus Produktnamen oder Foto abgeleitet —
+   dafür braucht es die Herstellerdeklaration. */
 const MOTO_DRINKS = [
+  {
+    id: "coca-cola",
+    name: "Coca-Cola",
+    tag: "Original Taste · 0,5 l",
+    desc: "Der Klassiker mit unverwechselbarem Geschmack.",
+    price: "2,50",
+    deposit: "0,25",
+    allergens: [],
+    allergensPending: true,
+    additives: [],
+  },
+  {
+    /* Einziger Eintrag ohne Preis: die Excel-Preisliste (Stand 19.12.2026)
+       fuehrt Coca Cola, Cola Zero, Fanta, Sprite und Mezzo Mix — Coca-Cola
+       Light kommt dort nicht vor. Lieber "Preis folgt" als einen Preis von
+       einer anderen Sorte zu uebernehmen. */
+    id: "coca-cola-light",
+    name: "Coca-Cola",
+    tag: "Light · 0,5 l",
+    desc: "Die leichte Variante des Klassikers, ohne Zucker.",
+    price: "",
+    deposit: "0,25",
+    allergens: [],
+    allergensPending: true,
+    additives: [],
+  },
+  {
+    id: "coca-cola-zero",
+    name: "Coca-Cola",
+    tag: "Zero Sugar · 0,5 l",
+    desc: "Voller Cola-Geschmack, null Zucker.",
+    price: "2,50",
+    deposit: "0,25",
+    allergens: [],
+    allergensPending: true,
+    additives: [],
+  },
+  {
+    id: "fanta-orange",
+    name: "Fanta",
+    tag: "Orange · 0,5 l",
+    desc: "Spritzige Orangenlimonade, fruchtig und frisch.",
+    price: "2,50",
+    deposit: "0,25",
+    allergens: [],
+    allergensPending: true,
+    additives: [],
+  },
+  {
+    id: "mezzo-mix",
+    name: "Mezzo Mix",
+    tag: "Cola + Orange · 0,5 l",
+    desc: "Cola trifft Orange — der Klassiker aus beidem.",
+    price: "2,50",
+    deposit: "0,25",
+    allergens: [],
+    allergensPending: true,
+    additives: [],
+  },
   {
     id: "redbull-classic",
     name: "Red Bull",
